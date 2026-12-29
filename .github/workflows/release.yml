@@ -1,0 +1,55 @@
+name: Publish Windows release
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Numeric GitHub release draft ID
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of ZIZOUQI-Win64.zip
+        required: true
+        type: string
+
+permissions:
+  contents: write
+concurrency: windows-release
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ inputs.draft }}
+      SHA: ${{ inputs.sha256 }}
+    steps:
+      - name: Verify draft, commit and Windows player
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ID" =~ ^[0-9]+$ && "$SHA" =~ ^[a-fA-F0-9]{64}$ ]]
+          api="repos/$GITHUB_REPOSITORY/releases"
+          gh api "$api/$ID" > draft.json
+          file=ZIZOUQI-Win64.zip
+          jq -e --arg commit "$GITHUB_SHA" --arg file "$file" '
+            .draft and .target_commitish == $commit and
+            (.tag_name | test("^v[0-9]+[.][0-9]+[.][0-9]+(-[a-zA-Z0-9.-]+)?$")) and
+            (.assets | length == 1) and .assets[0].name == $file' draft.json
+          asset=$(jq -r '.assets[0].id' draft.json)
+          gh api -H 'Accept: application/octet-stream' "$api/assets/$asset" > "$file"
+          echo "$SHA  $file" | sha256sum -c -
+          unzip -tq "$file"
+          unzip -Z1 "$file" > files
+          for path in ZIZOUQI.exe UnityPlayer.dll ZIZOUQI_Data/globalgamemanagers; do
+            grep -Fx "$path" files
+          done
+          if grep -Ei 'DoNotShip|[.]pdb$' files; then exit 1; fi
+          sha256sum "$file" > SHA256SUMS.txt
+      - name: Attach checksum and publish
+        run: |
+          api="repos/$GITHUB_REPOSITORY/releases/$ID"
+          gh api "$api" | jq -S . > current.json
+          jq -S . draft.json | diff - current.json
+          gh api --method POST -H 'Content-Type: text/plain' --input SHA256SUMS.txt "https://uploads.github.com/$api/assets?name=SHA256SUMS.txt"
+          gh api --method PATCH "$api" -F draft=false --jq .html_url >> "$GITHUB_STEP_SUMMARY"
