@@ -40,9 +40,15 @@ namespace ElementalTactics.Editor
                 foreach (var unit in units)
                 {
                     card.Show(unit.Create());
-                    var cardTexture = Resources.Load<Texture2D>("CardPortraits/" + unit.imagePath) ?? Resources.Load<Texture2D>(unit.imagePath);
+                    var cardTexture = Resources.Load<Texture2D>("CardPortraits/" + unit.imagePath);
+                    Check(cardTexture != null, "缺少竖卡：" + unit.id);
                     Check(card.portrait.texture == cardTexture, "战斗卡片未切换图片：" + unit.id);
                 }
+                Check(Resources.Load<Texture2D>("BattlePresentation/LuxSkill") != null, "缺少狗哥的全园广播插画");
+                foreach (var floor in GameContent.Floors.rows)
+                    Check(Resources.Load<Texture2D>(MapPresentation.BackgroundPath(floor.floor)) != null, "缺少地图底图：" + floor.name);
+                foreach (var shop in GameContent.Shops.rows)
+                    Check(Resources.Load<Texture2D>(shop.background) != null, "缺少商店背景：" + shop.id);
                 for (int tab = 0; tab < 3; tab++)
                 {
                     var host = new GameObject("Codex " + tab, typeof(RectTransform));
@@ -89,7 +95,7 @@ namespace ElementalTactics.Editor
                 }
             }
             finally { PrototypeUI.font = previousFont; EditorSceneManager.ClosePreviewScene(scene); }
-            return "资源图片验证通过：80 张图片、47 个战斗单位、3 类图鉴与详情、15 张事件引用、比例适配、空路径和错误路径校验。";
+            return $"资源图片验证通过：{paths.Length} 张方图、{units.Length} 张竖卡、全园广播、3 类图鉴与详情、{GameContent.Events.rows.Length} 个事件、商店、地图、比例适配和路径校验。";
         }
     }
 }

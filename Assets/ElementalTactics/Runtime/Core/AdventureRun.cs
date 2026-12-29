@@ -10,7 +10,7 @@ namespace ElementalTactics
         public static double Factor(int level) { int n = Clamp(level) - 1; return (100 + 10 * n + n * n) / 100.0; }
         public static int Scale(int value, double factor, int minimum = 0)
             => (int)Math.Max(minimum, Math.Min(int.MaxValue, decimal.Round(value * (decimal)factor, MidpointRounding.AwayFromZero)));
-        public static string Name(int level) => new[] { "初踏旅途", "森林试炼", "危机渐起", "深入险境", "强敌环伺", "绝境远征", "命运逆流", "破败前线", "极限挑战", "终焉试炼" }[Clamp(level) - 1];
+        public static string Name(int level) => new[] { "初踏旅途", "前院试炼", "危机渐起", "深入险境", "强敌环伺", "绝境冒险", "命运逆流", "炸毛时刻", "极限挑战", "终焉试炼" }[Clamp(level) - 1];
     }
 
     [Serializable] public sealed class AdventureRecord
@@ -102,10 +102,10 @@ namespace ElementalTactics
             if (personalBest != null) personalBest.Validate();
             if (save.hasSettlement)
             {
-                if (save.settlement == null) throw new InvalidOperationException("远征结算记录缺失");
+                if (save.settlement == null) throw new InvalidOperationException("冒险结算记录缺失");
                 save.settlement.Validate();
             }
-            if (save.settlementPending && (!save.hasSettlement || save.active)) throw new InvalidOperationException("远征结算状态无效");
+            if (save.settlementPending && (!save.hasSettlement || save.active)) throw new InvalidOperationException("冒险结算状态无效");
             if (save.active)
             {
                 if (string.IsNullOrEmpty(save.id) || save.difficulty < 1 || save.difficulty > 10 || save.run == null)

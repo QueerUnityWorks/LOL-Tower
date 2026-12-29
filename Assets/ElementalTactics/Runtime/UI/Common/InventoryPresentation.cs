@@ -6,10 +6,10 @@ namespace ElementalTactics
     // Shared modal styling. Coordinates are in the established 900 x 1600 safe-area canvas.
     public static class InventoryPresentation
     {
-        public static readonly Color Surface = PrototypeUI.Hex("102535");
-        public static readonly Color Border = PrototypeUI.Hex("5B655F");
-        public static readonly Color Field = PrototypeUI.Hex("0A1B29");
-        public static readonly Color Selected = PrototypeUI.Hex("193D4A");
+        public static readonly Color Surface = PrototypeUI.Hex("123538");
+        public static readonly Color Border = PrototypeUI.Hex("637B6C");
+        public static readonly Color Field = PrototypeUI.Hex("0A2429");
+        public static readonly Color Selected = PrototypeUI.Hex("185047");
         public static Image Panel(string name, Transform root, Vector2 pos, Vector2 size, Color color, Color edge)
         {
             var body = MapPresentation.Art(name, root, "Panel", pos, size, color);
@@ -39,7 +39,7 @@ namespace ElementalTactics
             shade.raycastTarget = true; overlay = shade.gameObject;
             var paper = Panel(prefix + " Paper", shade.transform, Vector2.zero, new Vector2(852,1460), MapPresentation.Navy, MapPresentation.Gold);
             MapPresentation.Art(prefix + " Header Icon", paper.transform, icon, new Vector2(-355,655), new Vector2(46,46), MapPresentation.Gold);
-            Label(prefix + " Eyebrow", paper.transform, "符文远征 / 行囊", new Vector2(-105,694), new Vector2(415,26), 17, MapPresentation.Gold);
+            Label(prefix + " Eyebrow", paper.transform, "猫咪小队 / 行囊", new Vector2(-105,694), new Vector2(415,26), 17, MapPresentation.Gold);
             Label(prefix + " Heading", paper.transform, title, new Vector2(-80,649), new Vector2(470,60), 36, MapPresentation.Ivory, true);
             var buttonBody = Panel("Close " + prefix, paper.transform, new Vector2(330,654), new Vector2(124,58), Surface, MapPresentation.Gold);
             buttonBody.raycastTarget = true;

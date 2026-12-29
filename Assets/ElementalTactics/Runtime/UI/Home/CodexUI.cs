@@ -93,7 +93,7 @@ namespace ElementalTactics
             var panel = PrototypeUI.Panel("Codex Overlay", parent, Vector2.zero, new Vector2(900, 1600), PrototypeUI.Hex("081522"));
             panel.raycastTarget = true;
             overlay = panel.rectTransform;
-            Header(overlay, "金铲铲之战 / 符文档案馆", "远征图鉴", "认识伙伴、研究敌人，发现道具的力量");
+            Header(overlay, "基米尖塔 / 伙伴档案馆", "园区图鉴", "认识伙伴、研究对手，发现道具的力量");
             Button("Close Codex", overlay, "← 返回", new Vector2(331, 744), new Vector2(148, 54), 21).onClick.AddListener(Close);
             string[] names = { "角色", "敌人", "道具" };
             int[] totals = { GameContent.Characters.rows.Length, GameContent.Enemies.rows.Length, GameContent.Items.rows.Length };
@@ -126,7 +126,7 @@ namespace ElementalTactics
             grid = InventoryPresentation.Scroll("Codex Grid", overlay, new Vector2(0, -159), new Vector2(804, 1008), 760);
             Label("Codex Footer", overlay, "点击卡片查看详情 · 上下滑动浏览", new Vector2(0, -710),
                 new Vector2(800, 36), 20, MapPresentation.Muted, TextAnchor.MiddleCenter);
-            Label("Codex Signature", overlay, "金铲铲之战 / 符文远征", new Vector2(0, -764),
+            Label("Codex Signature", overlay, "基米尖塔 / 猫咪小队", new Vector2(0, -764),
                 new Vector2(800, 28), 16, MapPresentation.Dim, TextAnchor.MiddleCenter);
         }
 
@@ -255,7 +255,7 @@ namespace ElementalTactics
             var panel = PrototypeUI.Panel("Codex Detail", overlay, Vector2.zero, new Vector2(900, 1600), PrototypeUI.Hex("081522"));
             panel.raycastTarget = true;
             detail = panel.rectTransform;
-            Header(detail, "远征图鉴 / " + subtitle, title, "基础档案 · 技能、特性与背景");
+            Header(detail, "园区图鉴 / " + subtitle, title, "基础档案 · 技能、特性与背景");
             Button("Back To Entries", detail, "← 返回", new Vector2(331, 744), new Vector2(148, 54), 21).onClick.AddListener(CloseDetail);
             detailScroll = InventoryPresentation.Scroll("Detail", detail, new Vector2(0, -60), new Vector2(804, 1260), 760);
             Label("Detail Footer", detail, "上下滑动查看完整档案", new Vector2(0, -744), new Vector2(800, 38), 20, MapPresentation.Muted, TextAnchor.MiddleCenter);
@@ -337,7 +337,7 @@ namespace ElementalTactics
             Label("Item Rarity", hero.transform, RarityRules.Name(item.rarity), new Vector2(146, 91), new Vector2(350, 44),
                 27, InventoryPresentation.Rarity(item.rarity), TextAnchor.MiddleLeft, true);
             Label("Item Tags", hero.transform, item.kind, new Vector2(146, 23), new Vector2(350, 74), 23, MapPresentation.Ivory);
-            Label("Item Hint", hero.transform, "探索、战斗与商店中的远征物资", new Vector2(146, -90), new Vector2(350, 70), 20, MapPresentation.Muted);
+            Label("Item Hint", hero.transform, "探索、战斗与商店中的冒险物资", new Vector2(146, -90), new Vector2(350, 70), 20, MapPresentation.Muted);
             float y = Paragraph("道具效果", ItemBonuses.Description(item), 382);
             FinishDetail(y);
         }

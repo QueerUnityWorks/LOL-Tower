@@ -63,8 +63,8 @@ namespace ElementalTactics
     public sealed class MechanismReport
     {
         public string version = "3.0", generatedUtc;
-        public string rule = "原版对象+5个亚索 vs 无技能镜像+5个亚索，双方均为2排3列，对象在前排左侧0号槽、亚索占1至5号槽。一方全队阵亡才判负。仅镜像对象生命/攻击/防御/速度乘系数并取整，10个亚索不缩放且正常释放技能。每轮按速度降序，同速按槽位升序、同槽原版队先手，跳过已阵亡单位。相邻采样胜者不同且均未超时才形成转换区间；取原版队获胜端点，多段时取这些端点的最小值并保留所有区间。超时不算胜负，不跨超时拼接；无转换时系数无效。";
-        public string scope = "使用基础配置，无道具、楼层或冒险倍率。亚索来自HERO_001，双方同配置且各自独立。群攻、治疗、护盾及队友联动按实际战斗规则结算。镜像对象禁用技能/特性/首领机制，保留普攻技力积攒；队友不禁用。系数只代表固定五亚索阵容与站位下的测算结果。";
+        public string rule = "原版对象+5个老吴 vs 无技能镜像+5个老吴，双方均为2排3列，对象在前排左侧0号槽、老吴占1至5号槽。一方全队阵亡才判负。仅镜像对象生命/攻击/防御/速度乘系数并取整，10个老吴不缩放且正常释放技能。每轮按速度降序，同速按槽位升序、同槽原版队先手，跳过已阵亡单位。相邻采样胜者不同且均未超时才形成转换区间；取原版队获胜端点，多段时取这些端点的最小值并保留所有区间。超时不算胜负，不跨超时拼接；无转换时系数无效。";
+        public string scope = "使用基础配置，无道具、楼层或冒险倍率。老吴来自HERO_001，双方同配置且各自独立。群攻、治疗、护盾及队友联动按实际战斗规则结算。镜像对象禁用技能/特性/首领机制，保留普攻技力积攒；队友不禁用。系数只代表固定五老吴阵容与站位下的测算结果。";
         public MechanismResult[] results;
     }
 
@@ -81,8 +81,8 @@ namespace ElementalTactics
         public static MechanismReport ItemReport(MechanismResult[] results) => new MechanismReport
         {
             version = "4.1-items", generatedUtc = DateTime.UtcNow.ToString("o"), results = results,
-            rule = "持有1件增益道具的6个亚索 vs 未持有道具的6个亚索。双方技能均保留；仅未持有方6人的生命、攻击、防御、速度乘系数并按游戏规则取整。双方2排3列，按速度降序、同速按槽位、同槽持有方先手。一方全队阵亡判负。相邻有效采样胜者不同形成转换区间，取持有方获胜端点，多段取这些端点最小值。超时不计胜负、不跨超时拼接。",
-            scope = "仅增益道具，每次持有1件、全队生效，双方亚索来自HERO_001，无其他道具或难度倍率。coefficient为等效属性系数。itemGainCoefficient为亚索四项数值直接乘该系数后的基础强度÷原基础强度，换算保留小数、不减1。基础强度沿用手册默认模型：标准440生命/90攻击/24防御/70速度为1000分，防御常数100，速度权重0.2、修正上限0.1。剧情、负面道具不测算；配置变化需重测，Excel参数修改不会自动导入Unity。"
+            rule = "持有1件增益道具的6个老吴 vs 未持有道具的6个老吴。双方技能均保留；仅未持有方6人的生命、攻击、防御、速度乘系数并按游戏规则取整。双方2排3列，按速度降序、同速按槽位、同槽持有方先手。一方全队阵亡判负。相邻有效采样胜者不同形成转换区间，取持有方获胜端点，多段取这些端点最小值。超时不计胜负、不跨超时拼接。",
+            scope = "仅增益道具，每次持有1件、全队生效，双方老吴来自HERO_001，无其他道具或难度倍率。coefficient为等效属性系数。itemGainCoefficient为老吴四项数值直接乘该系数后的基础强度÷原基础强度，换算保留小数、不减1。基础强度沿用手册默认模型：标准440生命/90攻击/24防御/70速度为1000分，防御常数100，速度权重0.2、修正上限0.1。剧情、负面道具不测算；配置变化需重测，Excel参数修改不会自动导入Unity。"
         };
         public static double BaseStatStrength(double health, double attack, double defense, double speed)
         {
@@ -101,7 +101,7 @@ namespace ElementalTactics
         public static CharacterDefinition Yasuo()
         {
             var record = GameContent.Characters.rows.FirstOrDefault(u => u.id == "HERO_001");
-            if (record == null) throw new InvalidOperationException("缺少陪测亚索 HERO_001");
+            if (record == null) throw new InvalidOperationException("缺少陪测老吴 HERO_001");
             return record.Create();
         }
         public static CharacterDefinition Mirror(CharacterDefinition source, double coefficient)
@@ -299,8 +299,8 @@ namespace ElementalTactics
                         : timeouts == tested ? "全部超时" : timeouts > 0 ? "未找到相邻转换（含超时）" : "范围内无胜负转换",
                     tested = tested, originalWins = originalWins, mirrorWins = mirrorWins, timedOutSamples = timeouts,
                     settings = settings, intervals = intervals.ToArray(), outcomes = outcomes.ToArray(),
-                    limitation = item == null ? "固定五亚索队友、前排左侧测试位的6对6结果；阵容、站位或技力变化后需重测。"
-                        : "每次仅持有1件道具，全队6亚索生效；双方保留技能，仅未持有方四项基础数值缩放。配置变化后需重测。" };
+                    limitation = item == null ? "固定五老吴队友、前排左侧测试位的6对6结果；阵容、站位或技力变化后需重测。"
+                        : "每次仅持有1件道具，全队6老吴生效；双方保留技能，仅未持有方四项基础数值缩放。配置变化后需重测。" };
             }
         }
         // Called only for neighboring samples; timeout breaks adjacency and cannot count as a winner.

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rows:
   - id: ENEMY_001
-    name: "\u6C83\u91CC\u514B\xB7\u8FFD\u730E\u8005"
-    skillName: "\u91CE\u517D\u4E4B\u53E3"
-    biography: "\u6C83\u91CC\u514B\xB7\u8FFD\u730E\u8005\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: "\u5976\u8C46"
+    skillName: "\u864E\u53E3\u62A2\u7FBD"
+    biography: "\u5976\u8C46\u628A\u767D\u7FBD\u6BDB\u5F53\u9017\u732B\u68D2\uFF0C\u53FC\u5728\u5634\u91CC\u5C31\u4E0D\u80AF\u677E\u53E3\u3002"
     appearanceId: Warwick
     imagePath: Enemies/ENEMY_001
     role: 0
@@ -38,9 +38,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_002
-    name: "\u65AF\u7EF4\u56E0\xB7\u9E26\u7FA4"
-    skillName: "\u6076\u9B54\u8000\u5149"
-    biography: "\u65AF\u7EF4\u56E0\xB7\u9E26\u7FA4\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: "\u5218\u4E8C\u8C46"
+    skillName: "\u5168\u573A\u63A5\u8BDD"
+    biography: "\u5218\u4E8C\u8C46\u6234\u4E0A\u8033\u673A\uFF0C\u573A\u4E0A\u8C01\u63D2\u4E00\u53E5\u5634\uFF0C\u4ED6\u90FD\u80FD\u63A5\u4E0A\u8BDD\u3002"
     appearanceId: Swain
     imagePath: Enemies/ENEMY_002
     role: 1
@@ -62,9 +62,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_003
-    name: "\u4F0A\u8389\u4E1D\xB7\u86DB\u7FA4"
-    skillName: "\u795E\u7ECF\u6BD2\u7D20"
-    biography: "\u4F0A\u8389\u4E1D\xB7\u86DB\u7FA4\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: Smudge
+    skillName: "\u8FD9\u53E3\u7ED9\u4F60"
+    biography: "Smudge \u628A\u852C\u83DC\u76D8\u63A8\u5230\u684C\u8FB9\uFF0C\u4E13\u6311\u6700\u6CA1\u529B\u6C14\u8EB2\u5F00\u7684\u5BF9\u624B\u9012\u83DC\u3002"
     appearanceId: Elise
     imagePath: Enemies/ENEMY_003
     role: 3
@@ -86,9 +86,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_004
-    name: "\u8BFA\u514B\u8428\u65AF\u91CD\u536B"
-    skillName: "\u94C1\u8840\u9632\u7EBF"
-    biography: "\u8BFA\u514B\u8428\u65AF\u91CD\u536B\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4F9D\u9760\u9632\u5FA1\u4E0E\u62A4\u76FE\u7EF4\u6301\u6218\u7EBF\u3002"
+    name: "\u732B\u53D4"
+    skillName: "\u7A33\u7A33\u9876\u4F4F"
+    biography: "\u732B\u53D4\u95ED\u7740\u773C\u9876\u8D77\u85E4\u7BEE\u3002\u53EA\u8981\u7BEE\u5B50\u4E0D\u6389\uFF0C\u961F\u53CB\u5C31\u80FD\u5B89\u5FC3\u6B47\u4E00\u4F1A\u513F\u3002"
     appearanceId: Darius
     imagePath: Enemies/ENEMY_004
     role: 2
@@ -110,9 +110,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_005
-    name: "\u8BFA\u514B\u8428\u65AF\u7A81\u51FB\u5175"
-    skillName: "\u6298\u7FFC\u4E4B\u821E"
-    biography: "\u8BFA\u514B\u8428\u65AF\u7A81\u51FB\u5175\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: "\u8F6E\u80CE"
+    skillName: "\u4E09\u8F6E\u51B2\u523A"
+    biography: "\u8F6E\u80CE\u8E6C\u7740\u4E09\u8F6E\u8F66\u51B2\u8FC7\u5F2F\u9053\uFF0C\u8F66\u94C3\u54CD\u8FC7\u624D\u770B\u5F97\u89C1\u8F66\u5C3E\u3002"
     appearanceId: Riven
     imagePath: Enemies/ENEMY_005
     role: 0
@@ -134,9 +134,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_006
-    name: "\u8BFA\u514B\u8428\u65AF\u6218\u5730\u533B\u5E08"
-    skillName: "\u9C9C\u8840\u8D50\u798F"
-    biography: "\u8BFA\u514B\u8428\u65AF\u6218\u5730\u533B\u5E08\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: "\u74DC\u5B50"
+    skillName: "\u642D\u6863\u52A0\u9910"
+    biography: "\u74DC\u5B50\u630E\u7740\u96F6\u98DF\u888B\u5DE1\u573A\uFF0C\u6BCF\u4F4D\u961F\u53CB\u90FD\u80FD\u5206\u5230\u4E00\u53E3\u52A0\u9910\u3002"
     appearanceId: Vladimir
     imagePath: Enemies/ENEMY_006
     role: 1
@@ -158,9 +158,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_007
-    name: "\u6C83\u91CC\u514B\xB7\u8840\u730E"
-    skillName: "\u65E0\u5C3D\u675F\u7F1A"
-    biography: "\u6C83\u91CC\u514B\xB7\u8840\u730E\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: "\u519B\u519B"
+    skillName: "\u6BDB\u7403\u843D\u5730"
+    biography: "\u519B\u519B\u62B1\u7740\u5927\u7403\u8E66\u4E0A\u8DF3\u53F0\uFF0C\u843D\u5730\u65F6\u628A\u5BF9\u624B\u9707\u5F97\u773C\u5192\u91D1\u661F\u3002"
     appearanceId: Warwick
     imagePath: Enemies/ENEMY_007
     role: 0
@@ -182,9 +182,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_008
-    name: "\u5F17\u62C9\u57FA\u7C73\u5C14\xB7\u8840\u88AD"
-    skillName: "\u9C9C\u8840\u8F6C\u6362"
-    biography: "\u5F17\u62C9\u57FA\u7C73\u5C14\xB7\u8840\u88AD\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: "\u73DE\u73DE"
+    skillName: "\u6A31\u5F84\u8FFD\u8E2A"
+    biography: "\u73DE\u73DE\u4F0F\u5728\u6A31\u82B1\u6811\u4E0B\uFF0C\u76EF\u51C6\u961F\u4F0D\u91CC\u811A\u6B65\u6700\u6162\u4E0B\u6765\u7684\u90A3\u4E00\u4E2A\u3002"
     appearanceId: Vladimir
     imagePath: Enemies/ENEMY_008
     role: 3
@@ -206,9 +206,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_009
-    name: "\u62C9\u83AB\u65AF\xB7\u575A\u7532"
-    skillName: "\u72C2\u4E71\u5632\u8BBD"
-    biography: "\u62C9\u83AB\u65AF\xB7\u575A\u7532\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4F9D\u9760\u9632\u5FA1\u4E0E\u62A4\u76FE\u7EF4\u6301\u6218\u7EBF\u3002"
+    name: Cheems
+    skillName: "\u90FD\u770B\u6211\u5417"
+    biography: "Cheems \u628A\u534A\u5F20\u8138\u85CF\u8FDB\u8F6F\u76FE\u91CC\uFF0C\u504F\u504F\u5168\u573A\u90FD\u5728\u770B\u4ED6\u3002"
     appearanceId: Rammus
     imagePath: Enemies/ENEMY_009
     role: 2
@@ -230,9 +230,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_010
-    name: "\u8302\u51EF\xB7\u626D\u66F2\u6811\u7CBE"
-    skillName: "\u81EA\u7136\u4E4B\u63E1"
-    biography: "\u8302\u51EF\xB7\u626D\u66F2\u6811\u7CBE\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: "\u548C\u82B1"
+    skillName: "\u5206\u4F60\u4E00\u7B0B"
+    biography: "\u548C\u82B1\u5750\u6210\u4E00\u53EA\u996D\u56E2\uFF0C\u6162\u60A0\u60A0\u5265\u5F00\u5AE9\u7B0B\uFF0C\u5206\u7ED9\u8EAB\u8FB9\u7684\u4F19\u4F34\u3002"
     appearanceId: Maokai
     imagePath: Enemies/ENEMY_010
     role: 1
@@ -254,9 +254,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_011
-    name: "\u5948\u5FB7\u4E3D\xB7\u6807\u67AA"
-    skillName: "\u6807\u67AA\u6295\u63B7"
-    biography: "\u5948\u5FB7\u4E3D\xB7\u6807\u67AA\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: "\u798F\u4ED4"
+    skillName: "\u7CBE\u51C6\u55C5\u63A2"
+    biography: "\u798F\u4ED4\u4F4E\u5934\u55C5\u8FC7\u5C0F\u5F84\uFF0C\u5FAA\u7740\u6C14\u5473\u627E\u51FA\u62A4\u5177\u7684\u7F1D\u9699\u3002"
     appearanceId: Nidalee
     imagePath: Enemies/ENEMY_011
     role: 3
@@ -278,9 +278,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_012
-    name: "\u8499\u591A\xB7\u72C2\u6012"
-    skillName: "\u80CC\u6C34\u4E00\u6218"
-    biography: "\u8499\u591A\xB7\u72C2\u6012\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: "\u840C\u5170"
+    skillName: "\u7FFB\u6746\u51FA\u51FB"
+    biography: "\u840C\u5170\u540A\u5728\u6A2A\u6746\u4E0A\u84C4\u529B\uFF0C\u4E00\u4E2A\u7FFB\u8EAB\u5C31\u843D\u8FDB\u4E86\u5C0F\u8DEF\u3002"
     appearanceId: DrMundo
     imagePath: Enemies/ENEMY_012
     role: 0
@@ -302,9 +302,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_013
-    name: "\u6CFD\u62C9\u65AF\xB7\u5965\u672F\u4F53"
-    skillName: "\u5965\u672F\u4EEA\u5F0F"
-    biography: "\u6CFD\u62C9\u65AF\xB7\u5965\u672F\u4F53\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: Oatmeal
+    skillName: "\u5575\u5575\u5408\u5531"
+    biography: "Oatmeal \u4EF0\u5934\u5531\u51FA\u7B2C\u4E00\u4E2A\u97F3\uFF0C\u58F0\u6D6A\u4E00\u5708\u5708\u63A8\u5411\u5168\u573A\u3002"
     appearanceId: Xerath
     imagePath: Enemies/ENEMY_013
     role: 1
@@ -326,9 +326,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_014
-    name: "\u7D22\u62C9\u5361\xB7\u6218\u5730\u796D\u53F8"
-    skillName: "\u51C0\u5316\u7948\u613F"
-    biography: "\u7D22\u62C9\u5361\xB7\u6218\u5730\u796D\u53F8\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4F9D\u9760\u9632\u5FA1\u4E0E\u62A4\u76FE\u7EF4\u6301\u6218\u7EBF\u3002"
+    name: "\u5C0F\u6885"
+    skillName: "\u8D1D\u58F3\u51C0\u6C34"
+    biography: "\u5C0F\u6885\u6367\u8D77\u7C89\u8272\u8D1D\u58F3\uFF0C\u628A\u6E05\u51C9\u7684\u6C34\u82B1\u9001\u7ED9\u961F\u53CB\u3002"
     appearanceId: Soraka
     imagePath: Enemies/ENEMY_014
     role: 2
@@ -350,9 +350,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_015
-    name: "\u5361\u897F\u5965\u4F69\u5A05\xB7\u86C7\u7259"
-    skillName: "\u53CC\u751F\u6BD2\u7259"
-    biography: "\u5361\u897F\u5965\u4F69\u5A05\xB7\u86C7\u7259\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: "\u72F2\u601D\u9088"
+    skillName: "\u5CA9\u7F1D\u70B9\u540D"
+    biography: "\u72F2\u601D\u9088\u5728\u5CA9\u7F1D\u91CC\u4E00\u52A8\u4E0D\u52A8\uFF0C\u53EA\u7B49\u5BF9\u624B\u9732\u51FA\u7834\u7EFD\u3002"
     appearanceId: Cassiopeia
     imagePath: Enemies/ENEMY_015
     role: 3
@@ -374,9 +374,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_016
-    name: "\u5E03\u91CC\u8328\xB7\u94A2\u94C1\u536B\u58EB"
-    skillName: "\u80FD\u91CF\u5C4F\u969C"
-    biography: "\u5E03\u91CC\u8328\xB7\u94A2\u94C1\u536B\u58EB\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4F9D\u9760\u9632\u5FA1\u4E0E\u62A4\u76FE\u7EF4\u6301\u6218\u7EBF\u3002"
+    name: Moo Deng
+    skillName: "\u6C34\u82B1\u7834\u9635"
+    biography: "Moo Deng \u4ECE\u6D45\u6C34\u6C60\u731B\u5730\u8DC3\u8D77\uFF0C\u6C34\u82B1\u8D8A\u8FC7\u6321\u5728\u8EAB\u524D\u7684\u62A4\u5177\u3002"
     appearanceId: Blitzcrank
     imagePath: Enemies/ENEMY_016
     role: 2
@@ -398,9 +398,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_017
-    name: "\u5FB7\u83B1\u5384\u65AF\xB7\u519B\u56E2\u957F"
-    skillName: "\u8BFA\u514B\u8428\u65AF\u65AD\u5934\u53F0"
-    biography: "\u5FB7\u83B1\u5384\u65AF\xB7\u519B\u56E2\u957F\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: Snowball
+    skillName: "\u8282\u62CD\u98CE\u66B4"
+    biography: "Snowball \u8DDF\u7740\u9F13\u70B9\u7AD6\u8D77\u7FBD\u51A0\uFF0C\u5C55\u5F00\u53CC\u7FC5\u5E26\u52A8\u5168\u573A\u8282\u62CD\u3002"
     appearanceId: Darius
     imagePath: Enemies/ENEMY_017
     role: 0
@@ -422,9 +422,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_018
-    name: "\u96F7\u514B\u987F\xB7\u72C2\u6218"
-    skillName: "\u66B4\u541B\u72C2\u51FB"
-    biography: "\u96F7\u514B\u987F\xB7\u72C2\u6218\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: "\u8C79\u8B66\u5B98"
+    skillName: "\u503C\u73ED\u7A81\u88AD"
+    biography: "\u8C79\u8B66\u5B98\u6234\u597D\u503C\u73ED\u5FBD\u7AE0\uFF0C\u6CBF\u5C0F\u8DEF\u8FFD\u4E0A\u843D\u5355\u7684\u5BF9\u624B\u3002"
     appearanceId: Renekton
     imagePath: Enemies/ENEMY_018
     role: 0
@@ -446,9 +446,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_019
-    name: "\u58A8\u83F2\u7279\xB7\u5CA9\u76FE"
-    skillName: "\u82B1\u5C97\u5CA9\u62A4\u76FE"
-    biography: "\u58A8\u83F2\u7279\xB7\u5CA9\u76FE\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4F9D\u9760\u9632\u5FA1\u4E0E\u62A4\u76FE\u7EF4\u6301\u6218\u7EBF\u3002"
+    name: Yuki
+    skillName: "\u6EE1\u6708\u6C14\u57AB"
+    biography: "Yuki \u8EB2\u8FDB\u5706\u6EDA\u6EDA\u7684\u6C14\u6CE1\uFF0C\u628A\u8FCE\u9762\u800C\u6765\u7684\u529B\u9053\u8F7B\u8F7B\u5F39\u5F00\u3002"
     appearanceId: Malphite
     imagePath: Enemies/ENEMY_019
     role: 2
@@ -470,9 +470,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_020
-    name: "\u4F0A\u8389\u4E1D\xB7\u6697\u5F71"
-    skillName: "\u5267\u6BD2\u4E4B\u8707"
-    biography: "\u4F0A\u8389\u4E1D\xB7\u6697\u5F71\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: "\u50B2\u96EA"
+    skillName: "\u96EA\u7EBF\u5BFB\u8E2A"
+    biography: "\u50B2\u96EA\u8E29\u7740\u96EA\u7EBF\u524D\u8FDB\uFF0C\u957F\u5C3E\u4E00\u626B\u4FBF\u85CF\u8D77\u4E86\u81EA\u5DF1\u7684\u811A\u5370\u3002"
     appearanceId: Elise
     imagePath: Enemies/ENEMY_020
     role: 3
@@ -494,9 +494,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_021
-    name: "\u8587\u53E4\u4E1D\xB7\u5E7D\u5F71"
-    skillName: "\u6101\u715E"
-    biography: "\u8587\u53E4\u4E1D\xB7\u5E7D\u5F71\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: Grumpy Cat
+    skillName: "\u4ECA\u5929\u4E5F\u4E0D\u884C"
+    biography: "Grumpy Cat \u76EF\u7740\u7FFB\u5012\u7684\u82B1\u76C6\uFF0C\u5934\u9876\u7684\u5C0F\u4E4C\u4E91\u53C8\u5927\u4E86\u4E00\u5708\u3002"
     appearanceId: Vex
     imagePath: Enemies/ENEMY_021
     role: 1
@@ -518,9 +518,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_022
-    name: "\u5FB7\u83B1\u6587\xB7\u65CB\u65A7"
-    skillName: "\u65CB\u8F6C\u98DE\u65A7"
-    biography: "\u5FB7\u83B1\u6587\xB7\u65CB\u65A7\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: "\u7CEF\u7C73"
+    skillName: "\u7D27\u6025\u6362\u53F0"
+    biography: "\u7CEF\u7C73\u542C\u89C1\u811A\u6B65\u58F0\uFF0C\u8D76\u5728\u5927\u5BB6\u56DE\u5934\u524D\u6309\u4E0B\u9065\u63A7\u5668\u3002"
     appearanceId: Draven
     imagePath: Enemies/ENEMY_022
     role: 0
@@ -542,9 +542,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_023
-    name: "\u5361\u5C14\u739B\xB7\u6218\u6B4C"
-    skillName: "\u9F13\u821E"
-    biography: "\u5361\u5C14\u739B\xB7\u6218\u6B4C\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: "\u7259\u7259"
+    skillName: "\u6811\u68A2\u8865\u7ED9"
+    biography: "\u7259\u7259\u4ECE\u6811\u68A2\u6458\u6765\u679C\u5B50\uFF0C\u88C5\u6EE1\u5C0F\u80CC\u5305\u540E\u624D\u80AF\u5F52\u961F\u3002"
     appearanceId: Karma
     imagePath: Enemies/ENEMY_023
     role: 1
@@ -566,9 +566,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_024
-    name: "\u6F58\u68EE\xB7\u950B\u77DB"
-    skillName: "\u8D2F\u661F\u7834\u7532"
-    biography: "\u6F58\u68EE\xB7\u950B\u77DB\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: "\u5C0F\u7070"
+    skillName: "\u4E00\u53E5\u6233\u7A7F"
+    biography: "\u5C0F\u7070\u5B66\u4F1A\u4E86\u88C1\u5224\u7684\u53E3\u54E8\uFF0C\u4E00\u58F0\u77ED\u9E23\u76F4\u51FB\u9632\u5B88\u7684\u8584\u5F31\u5904\u3002"
     appearanceId: Pantheon
     imagePath: Enemies/ENEMY_024
     role: 3
@@ -590,9 +590,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_025
-    name: "\u6D3E\u514B\xB7\u5E7D\u5F71"
-    skillName: "\u6DF1\u6D77\u91CD\u521B"
-    biography: "\u6D3E\u514B\xB7\u5E7D\u5F71\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: "841 \u53F7"
+    skillName: "\u8FFD\u6D6A\u622A\u677F"
+    biography: "841 \u53F7\u8E0F\u6D6A\u6ED1\u6765\uFF0C\u4E13\u6311\u5BF9\u624B\u7AD9\u4E0D\u7A33\u7684\u65F6\u5019\u622A\u8D70\u51B2\u6D6A\u677F\u3002"
     appearanceId: Pyke
     imagePath: Enemies/ENEMY_025
     role: 3
@@ -614,9 +614,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_026
-    name: "\u52A0\u91CC\u5965\xB7\u7981\u9B54\u536B\u58EB"
-    skillName: "\u7981\u9B54\u9886\u57DF"
-    biography: "\u52A0\u91CC\u5965\xB7\u7981\u9B54\u536B\u58EB\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4F9D\u9760\u9632\u5FA1\u4E0E\u62A4\u76FE\u7EF4\u6301\u6218\u7EBF\u3002"
+    name: Pesto
+    skillName: "\u7ED2\u5899\u9759\u97F3"
+    biography: "Pesto \u628A\u7FC5\u8180\u4EA4\u53E0\u5728\u80F8\u524D\uFF0C\u84EC\u677E\u7684\u7FBD\u6BDB\u8FDE\u58F0\u97F3\u90FD\u80FD\u5438\u8FDB\u53BB\u3002"
     appearanceId: Galio
     imagePath: Enemies/ENEMY_026
     role: 2
@@ -638,9 +638,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_027
-    name: "\u7EF4\u514B\u5179\xB7\u865A\u7A7A\u4E4B\u773C"
-    skillName: "\u751F\u547D\u5F62\u6001\u74E6\u89E3\u5C04\u7EBF"
-    biography: "\u7EF4\u514B\u5179\xB7\u865A\u7A7A\u4E4B\u773C\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: "\u675C\u675C"
+    skillName: "\u70B8\u6BDB\u65F6\u523B"
+    biography: "\u675C\u675C\u6525\u7D27\u4E00\u56E2\u7EFF\u5149\uFF0C\u70B8\u5F00\u7684\u7ED2\u6BDB\u8BA9\u6574\u4E2A\u5C0F\u9662\u90FD\u8DDF\u7740\u4E00\u98A4\u3002"
     appearanceId: Velkoz
     imagePath: Enemies/ENEMY_027
     role: 1
@@ -662,9 +662,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_028
-    name: "\u5965\u6069\xB7\u7194\u94F8\u5B88\u536B"
-    skillName: "\u98CE\u7BB1\u708E\u606F"
-    biography: "\u5965\u6069\xB7\u7194\u94F8\u5B88\u536B\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4F9D\u9760\u9632\u5FA1\u4E0E\u62A4\u76FE\u7EF4\u6301\u6218\u7EBF\u3002"
+    name: "\u72D2\u5927\u5634"
+    skillName: "\u70E4\u679C\u70ED\u6D6A"
+    biography: "\u72D2\u5927\u5634\u4E3E\u8D77\u521A\u70E4\u597D\u7684\u679C\u4E32\uFF0C\u6247\u51FA\u4E00\u9635\u6EDA\u70EB\u7684\u98CE\u3002"
     appearanceId: Ornn
     imagePath: Enemies/ENEMY_028
     role: 2
@@ -686,9 +686,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_029
-    name: "\u5965\u745E\u5229\u5B89\xB7\u661F\u754C\u6295\u5F71"
-    skillName: "\u661F\u6CB3\u5954\u6D8C"
-    biography: "\u5965\u745E\u5229\u5B89\xB7\u661F\u754C\u6295\u5F71\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u64C5\u957F\u8FFD\u51FB\u4E0E\u7A7F\u900F\uFF0C\u6CE8\u610F\u4FDD\u62A4\u540E\u6392\u3002"
+    name: "\u5A1C\u5A1C"
+    skillName: "\u7834\u6D6A\u5F52\u822A"
+    biography: "\u5A1C\u5A1C\u7529\u5C3E\u8DC3\u51FA\u6D6A\u5C16\uFF0C\u501F\u7740\u56DE\u843D\u7684\u51B2\u529B\u7A81\u7834\u9632\u7EBF\u3002"
     appearanceId: AurelionSol
     imagePath: Enemies/ENEMY_029
     role: 3
@@ -710,9 +710,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_030
-    name: "\u6CFD\u62C9\u65AF\xB7\u661F\u80FD\u56DE\u54CD"
-    skillName: "\u661F\u754C\u8109\u51B2"
-    biography: "\u6CFD\u62C9\u65AF\xB7\u661F\u80FD\u56DE\u54CD\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: "\u697C\u697C"
+    skillName: "\u5168\u5C4F\u5237\u8138"
+    biography: "\u697C\u697C\u4E3E\u7740\u81EA\u5DF1\u7684\u8868\u60C5\u724C\uFF0C\u8F6C\u773C\u95F4\u770B\u53F0\u4E0A\u5168\u662F\u540C\u4E00\u5F20\u7B11\u8138\u3002"
     appearanceId: Xerath
     imagePath: Enemies/ENEMY_030
     role: 1
@@ -734,9 +734,9 @@ MonoBehaviour:
     bossPower: 0
     bossInterval: 0
   - id: ENEMY_031
-    name: "\u7956\u5B89\u6012\u517D\xB7\u6C83\u91CC\u514B"
-    skillName: "\u8840\u730E\u53F7\u4EE4"
-    biography: "\u7956\u5B89\u6012\u517D\xB7\u6C83\u91CC\u514B\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: "\u53EF\u53EF\u897F\u91CC\u7F51\u7EA2\u72FC"
+    skillName: "\u96EA\u7EBF\u547C\u53F7"
+    biography: "\u53EF\u53EF\u897F\u91CC\u7F51\u7EA2\u72FC\u4EF0\u5934\u957F\u5578\uFF0C\u4E24\u4FA7\u7684\u5976\u8C46\u8FD8\u5728\u573A\u65F6\uFF0C\u53EB\u58F0\u683C\u5916\u54CD\u4EAE\u3002"
     appearanceId: Warwick
     imagePath: Enemies/ENEMY_031
     role: 0
@@ -758,9 +758,9 @@ MonoBehaviour:
     bossPower: 15
     bossInterval: 0
   - id: ENEMY_032
-    name: "\u4EA1\u7075\u6218\u795E\xB7\u8D5B\u6069"
-    skillName: "\u7075\u9B42\u7194\u7089"
-    biography: "\u4EA1\u7075\u6218\u795E\xB7\u8D5B\u6069\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u8FD1\u6218\u538B\u5236\u524D\u6392\uFF0C\u7559\u610F\u5176\u5F3A\u5316\u653B\u51FB\u3002"
+    name: Maru
+    skillName: "\u7A7A\u7BB1\u5F52\u6211"
+    biography: "Maru \u5B88\u7740\u7EB8\u7BB1\u89D2\u843D\u3002\u961F\u53CB\u4E00\u79BB\u573A\uFF0C\u4ED6\u5C31\u94BB\u8FDB\u7A7A\u7BB1\uFF0C\u6512\u8DB3\u52B2\u518D\u6251\u51FA\u6765\u3002"
     appearanceId: Sion
     imagePath: Enemies/ENEMY_032
     role: 0
@@ -782,9 +782,9 @@ MonoBehaviour:
     bossPower: 12
     bossInterval: 0
   - id: ENEMY_033
-    name: "\u6B63\u4E49\u5DE8\u50CF\xB7\u52A0\u91CC\u5965"
-    skillName: "\u5DE8\u50CF\u5C4F\u969C"
-    biography: "\u6B63\u4E49\u5DE8\u50CF\xB7\u52A0\u91CC\u5965\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: Nibi
+    skillName: "\u6728\u575D\u518D\u8D77"
+    biography: "Nibi \u53FC\u7740\u6811\u679D\u5B88\u5728\u6EAA\u8FB9\uFF0C\u6BCF\u9694\u4E24\u6B21\u884C\u52A8\u5C31\u80FD\u628A\u6728\u575D\u8865\u597D\u3002"
     appearanceId: Galio
     imagePath: Enemies/ENEMY_033
     role: 1
@@ -806,9 +806,9 @@ MonoBehaviour:
     bossPower: 100
     bossInterval: 2
   - id: ENEMY_034
-    name: "\u7834\u8D25\u4E4B\u738B\xB7\u4F5B\u8036\u6208"
-    skillName: "\u7834\u8D25\u6444\u9B42"
-    biography: "\u7834\u8D25\u4E4B\u738B\xB7\u4F5B\u8036\u6208\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: Doge
+    skillName: "\u773C\u795E\u501F\u7535"
+    biography: "Doge \u659C\u773C\u770B\u5411\u5C0F\u5F84\uFF0C\u6084\u6084\u62BD\u8D70\u5BF9\u624B\u7684\u6280\u529B\uFF0C\u70B9\u4EAE\u81EA\u5DF1\u7684\u62A4\u76FE\u3002"
     appearanceId: Viego
     imagePath: Enemies/ENEMY_034
     role: 1
@@ -830,9 +830,9 @@ MonoBehaviour:
     bossPower: 35
     bossInterval: 0
   - id: ENEMY_035
-    name: "\u94F8\u661F\u9F99\u738B\xB7\u5965\u745E\u5229\u5B89\xB7\u7D22\u5C14"
-    skillName: "\u661F\u7A79\u964D\u4E34"
-    biography: "\u94F8\u661F\u9F99\u738B\xB7\u5965\u745E\u5229\u5B89\xB7\u7D22\u5C14\u9A7B\u5B88\u7B26\u6587\u8FDC\u5F81\u7684\u68CB\u76D8\u3002\u4EE5\u6CD5\u672F\u5E72\u6270\u9635\u578B\uFF0C\u4F18\u5148\u8BC4\u4F30\u6280\u80FD\u76EE\u6807\u3002"
+    name: "\u5706\u5934\u8004\u800B"
+    skillName: "\u4E09\u8272\u54C8\u6C14"
+    biography: "\u5706\u5934\u8004\u800B\u9547\u5B88\u732B\u820D\u9732\u53F0\u3002\u706F\u5149\u8F6E\u6362\u65F6\uFF0C\u7559\u610F\u5B83\u4E0B\u4E00\u53E3\u54C8\u6C14\u7684\u989C\u8272\u3002"
     appearanceId: AurelionSol
     imagePath: Enemies/ENEMY_035
     role: 1

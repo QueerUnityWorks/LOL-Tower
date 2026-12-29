@@ -77,16 +77,13 @@ namespace ElementalTactics
             var visual=PrototypeUI.Rect("Formation Presentation",root,Vector2.zero,new Vector2(900,1600));
             visual.SetAsFirstSibling();
             PrototypeUI.Panel("Formation Background",visual,Vector2.zero,new Vector2(900,1600),PrototypeUI.Hex("081522"));
-            // Quiet diagonal runes, native graphics rather than additional raster assets.
-            for(int i=-5;i<9;i++)
-            {
-                var line=PrototypeUI.Panel("Formation Rune "+i,visual,new Vector2(i*150,30),new Vector2(1,1100),PrototypeUI.Hex("142B3C"));
-                line.rectTransform.localRotation=Quaternion.Euler(0,0,29);
-            }
+            var field = ResourceArtwork.Create(visual, "Practice Field", MapPresentation.BackgroundPath(MapRun.CurrentFloor),
+                Vector2.zero, new Vector2(900, 1600));
+            field.color = new Color(.74f, .89f, .82f, .27f);
             PrototypeUI.Panel("Formation Header",visual,P(540,101),S(1080,202),MapPresentation.Navy);
             MapPresentation.Rule("Formation Top Accent",visual,53,87,4,95,MapPresentation.Gold);
-            Label(visual,"Formation Section","金铲铲之战 / 远征作战室",390,54,624,35,23,MapPresentation.Gold);
-            Label(visual,"Formation Title","战前布阵",360,109,570,70,47,MapPresentation.Ivory,true);
+            Label(visual,"Formation Section","基米尖塔   /   战前准备",390,47,624,38,25,MapPresentation.Gold);
+            Label(visual,"Formation Title","战前布阵",363,106,570,76,52,MapPresentation.Ivory,true);
             string[] elements={"火","草","水","火"};
             string[] colors={"EB9A88","B9D786","89C5DA","EB9A88"};
             for(int i=0;i<4;i++)
@@ -102,8 +99,8 @@ namespace ElementalTactics
             MapPresentation.Panel("Formation Selection Panel",visual,540,295,988,128,PrototypeUI.Hex("102737"),PrototypeUI.Hex("536875"));
             var intro=PrototypeUI.Rect("Formation Selection Intro",visual,Vector2.zero,new Vector2(900,1600));prompt=intro.gameObject;
             MapPresentation.At("Selection Role Icon",intro,"role",102,291,53,53,MapPresentation.Cyan);
-            selectionTitle=Label(intro,"Selection Intro Title","选择伙伴，安排前后排",567,276,832,42,29,MapPresentation.Ivory,true);
-            selectionHint=Label(intro,"Selection Intro Hint","点击候补再点阵位，或长按卡片拖入；已上阵角色可交换位置。",567,322,832,32,20,MapPresentation.Muted);
+            selectionTitle=Label(intro,"Selection Intro Title","选择伙伴，安排前后排",567,272,832,48,33,MapPresentation.Ivory,true);
+            selectionHint=Label(intro,"Selection Intro Hint","点选候补再点阵位，或长按拖入。已上阵的伙伴可以换位。",567,324,832,40,24,MapPresentation.Muted);
             MapPresentation.Panel("Formation Board",visual,540,717,1008,672,InventoryPresentation.Surface,PrototypeUI.Hex("506772"));
             Label(visual,"Formation Board Title","我方阵形",243,417,354,42,27,MapPresentation.Gold,true);
             Label(visual,"Formation Board Hint","六个阵位 · 长按拖动调整",800,417,416,32,20,MapPresentation.Muted,false,TextAnchor.MiddleRight);
@@ -177,7 +174,7 @@ namespace ElementalTactics
             StyleButton(owner.battle.startButton,new Vector2(0,-649),new Vector2(412,76),"开始战斗    →",27,true);
             StyleButton(owner.battle.resetButton,new Vector2(316,-649),new Vector2(180,76),"重置布阵",22);
             ready=Label(visual,"Formation Ready","",540,1837,920,38,21,MapPresentation.Cyan,false,TextAnchor.MiddleCenter);
-            Label(visual,"Formation Footer","金铲铲之战 / 符文远征",540,1888,900,28,18,PrototypeUI.Hex("627F90"),false,TextAnchor.MiddleCenter);
+            Label(visual,"Formation Footer","基米尖塔 / 猫咪小队",540,1888,900,28,18,PrototypeUI.Hex("627F90"),false,TextAnchor.MiddleCenter);
             foreach(var image in visual.GetComponentsInChildren<Image>(true))if(image.type==Image.Type.Sliced)image.pixelsPerUnitMultiplier=2f;
             var detailPanel=detail.Find("Formation Detail Panel");
             foreach(var image in detailPanel.GetComponentsInChildren<Image>(true))if(image.type==Image.Type.Sliced)image.pixelsPerUnitMultiplier=2f;

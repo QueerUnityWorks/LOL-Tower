@@ -21,7 +21,7 @@ MonoBehaviour:
     maxShops: 2
     healthPercent: 100
     attackPercent: 100
-    name: "\u827E\u6B27\u5C3C\u4E9A\u6797\u5730"
+    name: "\u732B\u820D\u524D\u9662"
     rows: 7
     optional: 0
   - id: FLOOR_002
@@ -32,7 +32,7 @@ MonoBehaviour:
     maxShops: 2
     healthPercent: 135
     attackPercent: 125
-    name: "\u8BFA\u514B\u8428\u65AF\u524D\u7EBF"
+    name: "\u7EB8\u7BB1\u89D2\u843D"
     rows: 7
     optional: 0
   - id: FLOOR_003
@@ -43,7 +43,7 @@ MonoBehaviour:
     maxShops: 2
     healthPercent: 175
     attackPercent: 155
-    name: "\u6697\u5F71\u5C9B\u6DF1\u57DF"
+    name: "\u6EAA\u8FB9\u5C0F\u5F84"
     rows: 7
     optional: 0
   - id: FLOOR_004
@@ -54,6 +54,6 @@ MonoBehaviour:
     maxShops: 2
     healthPercent: 210
     attackPercent: 185
-    name: "\u5DE8\u795E\u5CF0 \xB7 \u661F\u754C\u56DE\u5ECA"
+    name: "\u732B\u820D\u9732\u53F0"
     rows: 4
     optional: 1

@@ -69,7 +69,7 @@ namespace ElementalTactics
             empty = PrototypeUI.Rect("Inventory Empty", scroll.viewport, Vector2.zero, new Vector2(690,320)).gameObject;
             MapPresentation.Art("Empty Bag Icon", empty.transform, "bag", new Vector2(0,92), new Vector2(100,100), MapPresentation.Gold);
             InventoryPresentation.Label("Empty Bag Title", empty.transform, "行囊还是空的", new Vector2(0,-6), new Vector2(650,54), 30, MapPresentation.Ivory, true, TextAnchor.MiddleCenter);
-            InventoryPresentation.Label("Empty Bag Hint", empty.transform, "探索事件、战斗或商店，收集远征物资。", new Vector2(0,-65), new Vector2(650,68), 21, MapPresentation.Muted, false, TextAnchor.MiddleCenter);
+            InventoryPresentation.Label("Empty Bag Hint", empty.transform, "探索事件、战斗或商店，收集冒险物资。", new Vector2(0,-65), new Vector2(650,68), 21, MapPresentation.Muted, false, TextAnchor.MiddleCenter);
             InventoryPresentation.Panel("Inventory Detail Paper", paper, new Vector2(0,-420), new Vector2(780,390), InventoryPresentation.Surface, InventoryPresentation.Border);
             InventoryPresentation.ArtworkFrame("Inventory Artwork Frame", paper, new Vector2(-302,-315), new Vector2(122,122), MapPresentation.Gold);
             itemArtwork = ResourceArtwork.Create(paper, "Inventory Selected Artwork", null, new Vector2(-302,-315), new Vector2(108,108), true);
@@ -205,7 +205,7 @@ namespace ElementalTactics
                 if (artwork.texture == null) MapPresentation.Art("Item Symbol", row.transform, "bag", new Vector2(-292,0), new Vector2(55,55),rarity);
                 var name = InventoryPresentation.Label("Item Name", row.transform, item.Name, new Vector2(-24,34), new Vector2(410,38),25,MapPresentation.Ivory,true);
                 InventoryPresentation.FitLine(name,19);
-                var category = InventoryPresentation.Label("Item Category", row.transform,definition == null ? "远征物资" : RarityRules.Name(definition.rarity) + " · " + definition.kind,new Vector2(-24,0),new Vector2(410,28),17,rarity);
+                var category = InventoryPresentation.Label("Item Category", row.transform,definition == null ? "冒险物资" : RarityRules.Name(definition.rarity) + " · " + definition.kind,new Vector2(-24,0),new Vector2(410,28),17,rarity);
                 InventoryPresentation.FitLine(category);
                 string effect = definition == null ? item.Description : ItemBonuses.Summary(definition,item.Quantity);
                 int stop = effect.IndexOf('。'); if (stop >= 0) effect = effect.Substring(0,stop);
@@ -238,7 +238,7 @@ namespace ElementalTactics
                     itemCategory.text = RarityRules.Name(definition.rarity) + " · " + definition.kind + " · 持有 ×" + item.Quantity;
                     itemCategory.color = InventoryPresentation.Rarity(definition.rarity);
                     itemArtwork.SetPath(definition.imagePath);
-                    itemEffect.text = string.IsNullOrEmpty(definition.effectId) ? "远征中的特殊物资" : ItemBonuses.Summary(definition,item.Quantity);
+                    itemEffect.text = string.IsNullOrEmpty(definition.effectId) ? "冒险中的特殊物资" : ItemBonuses.Summary(definition,item.Quantity);
                     description = ItemBonuses.Description(definition, item.Quantity);
                 }
             }

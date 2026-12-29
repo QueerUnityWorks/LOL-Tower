@@ -81,20 +81,20 @@ namespace ElementalTactics.Editor
             Require(RunState.Apply(new[] {
                 new EffectRecord { type = EffectKind.AddGold, amount = 123 },
                 new EffectRecord { type = EffectKind.GiveCharacter, targetId = "HERO_002", amount = 1 }
-            }), "无法准备普通远征。");
+            }), "无法准备普通冒险。");
             var formation = RunState.RestoreFormation();
             formation.Place(1, 4);
             RunState.SaveFormation(formation);
             var next = MapRun.Nodes.First(node => MapRun.CanEnter(node.Id) && node.Definition.type == NodeKind.Battle);
-            Require(MapRun.TryEnter(next.Id), "普通远征不能进入战斗。");
+            Require(MapRun.TryEnter(next.Id), "普通冒险不能进入战斗。");
             var regular = Clone(AdventureRun.Capture());
             DailyChallengeState.Start(Date);
-            Require(RunState.Gold == 0 && RunState.Characters.Count == 1 && MapRun.Pending == -1, "每日挑战继承了普通远征资源。");
+            Require(RunState.Gold == 0 && RunState.Characters.Count == 1 && MapRun.Pending == -1, "每日挑战继承了普通冒险资源。");
             Reload();
             AdventureRun.Abandon();
-            Require(AdventureRun.Active && !DailyChallengeState.IsDailyRun && AdventureRun.Id == regular.id && AdventureRun.Difficulty == 4, "放弃挑战后未恢复普通远征。");
-            Require(JsonUtility.ToJson(RunSnapshot.Capture()) == JsonUtility.ToJson(regular.run), "普通远征的地图、待处理节点、金币、角色或布阵变化。");
-            Require(DailyChallengeState.Records.Count == 1 && AdventureRun.History.Any(record => record.dailyDate == Date), "恢复普通远征时丢失每日记录。");
+            Require(AdventureRun.Active && !DailyChallengeState.IsDailyRun && AdventureRun.Id == regular.id && AdventureRun.Difficulty == 4, "放弃挑战后未恢复普通冒险。");
+            Require(JsonUtility.ToJson(RunSnapshot.Capture()) == JsonUtility.ToJson(regular.run), "普通冒险的地图、待处理节点、金币、角色或布阵变化。");
+            Require(DailyChallengeState.Records.Count == 1 && AdventureRun.History.Any(record => record.dailyDate == Date), "恢复普通冒险时丢失每日记录。");
             DailyChallengeState.Start(Date);
             next = FirstBattle();
             for (int attempt = 0; attempt < RunState.InitialLives; attempt++) Require(RunState.RecordBattleDefeat(next.Id), "每日失败流程无法扣除生命。");
@@ -102,7 +102,7 @@ namespace ElementalTactics.Editor
             Require(SettlementRun.Pending && SettlementRun.Current.dailyDate == Date, "失败结算未保存每日日期。");
             SettlementRun.Acknowledge();
             DailyChallengeState.ReturnToRegular();
-            Require(AdventureRun.Id == regular.id && JsonUtility.ToJson(RunSnapshot.Capture()) == JsonUtility.ToJson(regular.run), "失败结算后未恢复原远征。");
+            Require(AdventureRun.Id == regular.id && JsonUtility.ToJson(RunSnapshot.Capture()) == JsonUtility.ToJson(regular.run), "失败结算后未恢复原冒险。");
         }
 
         private static MapNode FirstBattle()
@@ -127,9 +127,9 @@ namespace ElementalTactics.Editor
                 Require(DailyChallengeState.Value(hero) == 0, "只布阵就增加了参战次数。");
                 var node = FirstBattle();
                 DailyChallengeState.BattleStarted(node.Id, new[] { GameContent.Characters.Get("HERO_002").Create() });
-                Require(DailyChallengeState.Value(hero) == 0, "未上阵亚索也增加了次数。");
+                Require(DailyChallengeState.Value(hero) == 0, "未上阵老吴也增加了次数。");
                 DailyChallengeState.BattleStarted(node.Id, RunState.Characters.Select(character => character.Definition));
-                Require(DailyChallengeState.Value(hero) == 1, "多名亚索同场应只计一次。");
+                Require(DailyChallengeState.Value(hero) == 1, "多名老吴同场应只计一次。");
                 Require(RunState.RecordBattleDefeat(node.Id), "无法验证战斗重试。");
                 Reload();
                 DailyChallengeState.BattleStarted(node.Id, RunState.Characters.Select(character => character.Definition));
@@ -187,7 +187,7 @@ namespace ElementalTactics.Editor
             CompleteRoute(false);
             Require(SettlementRun.Pending && SettlementRun.Current.victory && SettlementRun.Current.difficulty == 10, "每日通关未进入难度10结算。");
             Require(DailyChallengeState.Tasks.Single().Id == "PARTY_4" && DailyChallengeState.Current.heroBattles.Length == 0
-                && DailyChallengeState.Status(DailyChallengeState.Tasks.Single()) == DailyTaskStatus.Completed, "人数任务不应附带亚索参战条件。");
+                && DailyChallengeState.Status(DailyChallengeState.Tasks.Single()) == DailyTaskStatus.Completed, "人数任务不应附带老吴参战条件。");
             var result = SettlementRun.Current;
             Require(result.dailyCompletedTasks == 1 && result.dailyTaskCount == 1 && result.dailyDate == Date, "每日结算任务数量错误。");
             int best = result.TotalScore;
@@ -205,10 +205,10 @@ namespace ElementalTactics.Editor
             DailyChallengeState.ReturnToRegular();
             Require(!AdventureRun.Active && !DailyChallengeState.IsDailyRun && LeaderboardState.Best.TotalScore >= best, "每日结束后没有保留最高分或退出挑战。");
             Start("2026-11-18");
-            Require(RunState.Apply(new[] { new EffectRecord { type = EffectKind.GiveCharacter, targetId = "HERO_002", amount = 4 } }), "无法准备亚索任务阵容。");
+            Require(RunState.Apply(new[] { new EffectRecord { type = EffectKind.GiveCharacter, targetId = "HERO_002", amount = 4 } }), "无法准备老吴任务阵容。");
             CompleteRoute();
             Require(DailyChallengeState.Tasks.Single().Id == "YASUO_11" && DailyChallengeState.Current.maxOwned > 4
-                && DailyChallengeState.Status(DailyChallengeState.Tasks.Single()) == DailyTaskStatus.Completed, "亚索任务不应附带人数限制。");
+                && DailyChallengeState.Status(DailyChallengeState.Tasks.Single()) == DailyTaskStatus.Completed, "老吴任务不应附带人数限制。");
             Start("2026-11-19");
             CompleteRoute();
             Require(DailyChallengeState.Tasks.Single().Id == "BATTLES_12" && DailyChallengeState.Status(DailyChallengeState.Tasks.Single()) == DailyTaskStatus.Completed, "胜场任务无法在正常路线中完成。");
@@ -229,7 +229,7 @@ namespace ElementalTactics.Editor
             Start();
             node = FirstBattle();
             for (int attempt = 0; attempt < RunState.InitialLives; attempt++) RunState.RecordBattleDefeat(node.Id);
-            Require(!SettlementRun.Current.victory && DailyChallengeState.Tasks.All(entry => DailyChallengeState.Status(entry) == DailyTaskStatus.Failed), "远征失败不应完成任务。");
+            Require(!SettlementRun.Current.victory && DailyChallengeState.Tasks.All(entry => DailyChallengeState.Status(entry) == DailyTaskStatus.Failed), "对战失利不应完成任务。");
             Reload();
             Require(DailyChallengeState.Records.Single().completedTasks == 0, "失败记录包含完成任务。");
         }

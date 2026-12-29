@@ -107,24 +107,26 @@ namespace ElementalTactics
         {
             Color accent = Accent(result);
             string theme = !result.victory ? "failure" : result.endingId == "ENDING_002" ? "mist" : result.endingId == "ENDING_003" ? "stars" : "dawn";
-            Artwork(root, "Ending Artwork", "SettlementUI/Header_" + theme, 0, 112, 1080, 328);
+            Artwork(root, "Ending Artwork", "MapUI/Courtyard", 0, 112, 1080, 328, true).color = PrototypeUI.Hex("33494B");
+            string portrait = theme == "mist" ? "HERO_002" : theme == "failure" ? "HERO_010" : theme == "stars" ? "HERO_005" : "HERO_001";
+            Artwork(root, "Ending Companion", "Characters/" + portrait, 722, 128, 296, 296);
             var mark = Artwork(root, "Brand Mark", "SettlementUI/BrandMark", 60, 39, 36, 36);
             mark.color = accent;
             Panel(root, "Brand Underline", 62, 79, 30, 2, accent);
-            Label(root, "Brand", "符文远征录", 111, 31, 350, 44, 28, White, true);
-            Label(root, "Report Caption", "R U N  R E P O R T", 734, 38, 247, 32, 18, Muted);
+            Label(root, "Brand", "基米尖塔", 111, 31, 350, 44, 28, White, true);
+            Label(root, "Report Caption", "哈气战报", 734, 38, 247, 32, 20, Muted, false, TextAnchor.MiddleRight);
             Panel(root, "Status Light", 1004, 43, 14, 14, accent);
             CutPanel(root, "Outcome Tag", 63, 150, 252, 35, accent);
             string endingNumber = result.victory ? (result.Ending.priority + 1).ToString("00") : "";
-            Label(root, "Outcome", result.victory ? "结局 " + endingNumber + " · 远征通关" : "生命耗尽 · 远征失败", 80, 151, 229, 33, 21, Navy, true);
+            Label(root, "Outcome", result.victory ? "结局 " + endingNumber + " · 闯关成功" : "生命耗尽 · 对战失利", 80, 151, 229, 33, 21, Navy, true);
             Label(root, "Ending Title", result.Title, 57, 198, result.victory ? 655 : 570, 106, result.victory ? 66 : 96, White, true);
-            string story = !result.victory ? "生命耗尽，本次远征结束。\n整备队伍，再次出发。"
-                : theme == "mist" ? "王冠碎裂，黑雾散尽。\n英雄们终于走出暗影岛。"
-                : theme == "stars" ? "星界重归平静，契约得到回应。\n英雄与群星见证新的旅程。"
-                : "巨像收起双翼，英雄凯旋。\n符文之地迎来新的黎明。";
+            string story = !result.victory ? "刀哥收起爪子，\n等大家休息好再来一局。"
+                : theme == "mist" ? "二胖接住沉甸甸的头冠，\n大家总算能歇歇爪子了。"
+                : theme == "stars" ? "三枚爪印换来了一罐小鱼干，\n圆头耄耋也凑过来分了一口。"
+                : "老吴哈退了对手，叼着玩具鼠\n回到了前院。";
             Panel(root, "Story Accent", 64, 311, 5, 58, accent);
             Label(root, "Ending Story", story, 87, 301, 570, 77, 23, PrototypeUI.Hex("C3C9CB"));
-            string english = !result.victory ? "EXPEDITION FAILED" : theme == "mist" ? "THE MIST RECEDES" : theme == "stars" ? "PACT AMONG THE STARS" : "DAWN OF RUNETERRA";
+            string english = !result.victory ? "TRY AGAIN TOMORROW" : theme == "mist" ? "LIGHT ON OUR PAWS" : theme == "stars" ? "ROOFTOP FRIENDS" : "HOME TOGETHER";
             Label(root, "Ending Caption", english, 65, 384, 650, 40, 21, accent);
             Panel(root, "Banner Rule", 60, 440, 960, 2, accent);
             string[] labels = { "挑战难度", "到达楼层", "本局用时" };
@@ -212,7 +214,7 @@ namespace ElementalTactics
                     Label(cell, "Story Item Caption", "剧情", 0, 0, 57, 25, 15, Navy, true, TextAnchor.MiddleCenter);
                 }
             }
-            if (result.items.Length == 0) Label(content, "No Items", "本次远征未携带道具", 0, 55, 960, 60, 28, Muted, false, TextAnchor.MiddleCenter);
+            if (result.items.Length == 0) Label(content, "No Items", "本次冒险未携带道具", 0, 55, 960, 60, 28, Muted, false, TextAnchor.MiddleCenter);
             if (scroll.horizontal)
             {
                 var track = Panel(root, "Items Scrollbar", 64, 1418, 952, 5, Border);
@@ -267,7 +269,7 @@ namespace ElementalTactics
             var restartImage = CutPanel(root, "Restart Adventure", 620, 1774, 400, 88, Accent(result));
             AddButton(restartImage, "再来一局", Navy, restart);
             Label(restartImage.transform, "Restart Arrow", "→", 328, 13, 55, 60, 40, Navy, false, TextAnchor.MiddleCenter);
-            string footer = string.IsNullOrEmpty(result.dailyDate) ? "本次远征已结束"
+            string footer = string.IsNullOrEmpty(result.dailyDate) ? "本次冒险已结束"
                 : "每日挑战 " + result.dailyDate + " · 任务完成 " + result.dailyCompletedTasks + "/" + result.dailyTaskCount;
             Label(root, "Settlement Footer", footer, 60, 1875, 960, 38, 17, PrototypeUI.Hex("5C6976"), false, TextAnchor.MiddleCenter);
         }

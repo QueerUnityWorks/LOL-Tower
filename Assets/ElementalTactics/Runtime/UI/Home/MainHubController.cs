@@ -13,13 +13,14 @@ namespace ElementalTactics
         private CodexUI codex;
         private MainHubPanels panels;
         private AdventureControls controls;
-        public static readonly Color Navy = PrototypeUI.Hex("101E35");
-        public static readonly Color Gold = PrototypeUI.Hex("D7AF59");
+        public static readonly Color Navy = PrototypeUI.Hex("09383B");
+        public static readonly Color Gold = PrototypeUI.Hex("FFD074");
         public static readonly Color Cream = PrototypeUI.Hex("FFF1CE");
         private void Start()
         {
             PrototypeUI.font = hubFont;
-            root.Find("Profile Caption").GetComponent<Text>().text = "弈士 · " + LeaderboardState.PlayerName;
+            ParkLayout.Home(root);
+            root.Find("Profile Caption").GetComponent<Text>().text = "领队 · " + LeaderboardState.PlayerName;
             var profile = root.Find("Profile Frame/Profile Rimuru");
             if (profile != null) profile.GetComponent<ResourceArtwork>().SetPath(GameContent.Characters.Get("HERO_001").imagePath);
             codex = gameObject.AddComponent<CodexUI>();
@@ -70,16 +71,16 @@ namespace ElementalTactics
         public void Build(RectTransform content, Font font)
         {
             root=content; hubFont=font; PrototypeUI.font=font;
-            PrototypeUI.Panel("Home Background",root,Vector2.zero,new Vector2(900,1600),PrototypeUI.Hex("233956"));
+            ResourceArtwork.Create(root, "Home Background", "MapUI/Park", new Vector2(0, 90), new Vector2(900, 1420));
             Art(root,"Tempest City",MainHubArt.Motif.City,new Vector2(0,110),new Vector2(900,1420),Color.white);
             PrototypeUI.Panel("Profile Bar",root,new Vector2(0,710),new Vector2(900,180),Navy);
             PrototypeUI.Panel("Header Gold Rule",root,new Vector2(0,618),new Vector2(900,4),Gold);
             var portrait=PrototypeUI.Panel("Profile Frame",root,new Vector2(-348,711),new Vector2(112,112),Gold);
             PrototypeUI.Panel("Profile Inset",portrait.transform,Vector2.zero,new Vector2(104,104),PrototypeUI.Hex("284668"));
             ResourceArtwork.Create(portrait.transform,"Profile Rimuru",GameContent.Characters.Get("HERO_001").imagePath,new Vector2(0,-3),new Vector2(104,82));
-            Label("Profile Caption",root,"弈士 · " + LeaderboardState.PlayerName,-96,747,340,34,20,Gold,TextAnchor.MiddleLeft);
-            Label("Home Title",root,"金铲铲之战",-65,699,400,58,38,Cream,TextAnchor.MiddleLeft);
-            Label("Home Subtitle",root,"艾欧尼亚林地的冒险，从这里启程",-65,654,400,30,17,PrototypeUI.Hex("BDCBE3"),TextAnchor.MiddleLeft);
+            Label("Profile Caption",root,"领队 · " + LeaderboardState.PlayerName,-96,747,340,34,20,Gold,TextAnchor.MiddleLeft);
+            Label("Home Title",root,"基米尖塔",-65,699,400,58,38,Cream,TextAnchor.MiddleLeft);
+            Label("Home Subtitle",root,"和伙伴一起逛逛小峰园区",-65,654,400,30,17,PrototypeUI.Hex("BDCBE3"),TextAnchor.MiddleLeft);
             back=GoldButton("Return Title",root,"返回\n标题",new Vector2(351,716),new Vector2(108,92));
             back.GetComponentInChildren<Text>().fontSize=21;
             heroes=HouseButton("Hero Codex","角\n色\n图\n鉴",.13f,.46f,.18f,.12f);
@@ -88,7 +89,7 @@ namespace ElementalTactics
             achievements=HouseButton("Achievements House","成\n就",.04f,.22f,.24f,.14f);
             settings=HouseButton("Settings House","设\n置",.73f,.20f,.22f,.14f);
             var hero=PrototypeUI.Rect("Home Rimuru",root,new Vector2(-36,-360),new Vector2(350,275)).gameObject.AddComponent<StartScreenArt>();
-            hero.layer=StartScreenArt.Layer.Spatula; hero.raycastTarget=false;
+            hero.layer=StartScreenArt.Layer.Mascot; hero.raycastTarget=false;
             PrototypeUI.Panel("Bottom Bar",root,new Vector2(0,-700),new Vector2(900,200),Navy);
             PrototypeUI.Panel("Bottom Bar Gold Rule",root,new Vector2(0,-602),new Vector2(900,3),Gold);
             PrototypeUI.Panel("Bottom Bar Inner Top",root,new Vector2(0,-617),new Vector2(860,1),PrototypeUI.Hex("8C794F"));
@@ -98,7 +99,7 @@ namespace ElementalTactics
             adventure=fan.gameObject.AddComponent<Button>(); adventure.targetGraphic=fan;
             UiAudioFeedback.Bind(adventure, SoundCue.Confirm);
             Art(fan.transform,"Adventure Compass",MainHubArt.Motif.Compass,new Vector2(24,31),new Vector2(48,48),Cream);
-            Label("Adventure Caption",fan.transform,"开始冒险",24,-24,186,46,29,Cream);
+            Label("Adventure Caption",fan.transform,"开始对战",24,-24,186,46,29,Cream);
             Label("Adventure Note",fan.transform,"踏上全新旅途",24,-69,178,26,16,Cream);
         }
         private Button HouseButton(string name,string title,float x,float y,float width,float height)

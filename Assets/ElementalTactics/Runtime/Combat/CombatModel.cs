@@ -50,8 +50,8 @@ namespace ElementalTactics
             : trait == TraitKind.DoubleStrike ? "普攻攻击两次，每次行动仅获得1点技力。"
             : trait == TraitKind.Lifesteal ? "造成生命伤害时回复伤害的" + traitPower + "%。" : "无额外特性。")
             + (bossMechanic == BossMechanic.None ? "" : "\n首领机制：" + BossDescription);
-        public string BossDescription => bossMechanic == BossMechanic.PackLeader ? "每名存活友军使自身伤害增加" + bossPower + "%，优先击败狼群可削弱首领。"
-            : bossMechanic == BossMechanic.Devour ? "每有一名友军阵亡，下次行动恢复" + bossPower + "%最大生命；每名阵亡友军使伤害增加15%。集中击败首领可阻止持续吞噬。"
+        public string BossDescription => bossMechanic == BossMechanic.PackLeader ? "每名存活友军使自身伤害增加" + bossPower + "%，优先击败两侧奶豆可削弱首领。"
+            : bossMechanic == BossMechanic.Devour ? "每有一名友军阵亡，下次行动恢复" + bossPower + "%最大生命；每名阵亡友军使伤害增加15%。集中击败首领可阻止持续回血。"
             : bossMechanic == BossMechanic.BarrierCycle ? "每" + bossInterval + "次行动获得" + bossPower + "护盾。集中输出，在护盾重生前突破。"
             : bossMechanic == BossMechanic.SoulDrain ? "技能对存活目标各夺取1点技力，每夺取1点获得" + bossPower + "护盾。利用速度优先释放技能，减少被夺取的技力。"
             : bossMechanic == BossMechanic.StormCycle ? "每" + bossInterval + "次行动按水、草、火循环切换属性并获得" + bossPower + "护盾；首次降至半血时立即蓄满技力并获得等量护盾。准备多属性输出与恢复。" : "";
@@ -394,7 +394,7 @@ namespace ElementalTactics
                 if (actor.definition.bossMechanic == BossMechanic.Devour && fallen > actor.consumedAllies)
                 {
                     var devour = Heal(actor, Mathf.RoundToInt(actor.definition.maxHealth * actor.definition.bossPower / 100f * (fallen - actor.consumedAllies)));
-                    devour.status = "饥饿吞噬";
+                    devour.status = "空箱补给";
                     effects.Add(devour);
                     actor.consumedAllies = fallen;
                 }
@@ -403,7 +403,7 @@ namespace ElementalTactics
                 {
                     if (actor.definition.bossMechanic == BossMechanic.StormCycle) actor.definition.element = (Element)(((int)actor.definition.element + 1) % 3);
                     effects.Add(new CombatEffect { target = actor, shielding = AddShield(actor, actor.definition.bossPower),
-                        status = actor.definition.bossMechanic == BossMechanic.StormCycle ? "属性轮转：" + actor.definition.ElementName : "破败屏障重生" });
+                        status = actor.definition.bossMechanic == BossMechanic.StormCycle ? "属性轮转：" + actor.definition.ElementName : "木坝重建" });
                 }
             }
             float bossDamage = actor.definition.bossMechanic == BossMechanic.PackLeader ? 1 + Math.Max(0, allies.Count(ally => ally.Alive) - 1) * actor.definition.bossPower / 100f
@@ -456,9 +456,9 @@ namespace ElementalTactics
                 {
                     victim.energy--;
                     drained++;
-                    effects.Add(new CombatEffect { target = victim, energyLost = 1, status = "黑雾夺能" });
+                    effects.Add(new CombatEffect { target = victim, energyLost = 1, status = "眼神借电" });
                 }
-                if (drained > 0) effects.Add(new CombatEffect { target = actor, shielding = AddShield(actor, drained * actor.definition.bossPower), status = "夺能结界" });
+                if (drained > 0) effects.Add(new CombatEffect { target = actor, shielding = AddShield(actor, drained * actor.definition.bossPower), status = "充电护盾" });
             }
             if (actor.definition.statusEffect != nameof(BattleStatusKind.Cleanse))
                 ApplySkillStatus(actor, targets, allies, opponents, skill, effects);
@@ -531,7 +531,7 @@ namespace ElementalTactics
                 target.phaseTriggered = true;
                 target.energy = SkillEnergyCost;
                 effect.shielding = AddShield(target, target.definition.bossPower);
-                effect.status = "星穹觉醒：技力蓄满";
+                effect.status = "炸毛反击：技力蓄满";
             }
             return effect;
         }
@@ -563,15 +563,15 @@ namespace ElementalTactics
         {
             var roster = new List<CharacterDefinition>
             {
-                CharacterDefinition.Create("亚索", Role.Warrior, Element.Fire)
+                CharacterDefinition.Create("老吴", Role.Warrior, Element.Fire)
             };
             roster.AddRange(DefaultTeam(false).Where(definition => definition.role != Role.Warrior || definition.element != Element.Fire));
-            roster.Add(CharacterDefinition.Create("瑟庄妮", Role.Guardian, Element.Fire));
-            roster.Add(CharacterDefinition.Create("盖伦", Role.Warrior, Element.Water));
-            roster.Add(CharacterDefinition.Create("易", Role.Warrior, Element.Grass));
-            roster.Add(CharacterDefinition.Create("阿狸", Role.Mage, Element.Fire));
-            roster.Add(CharacterDefinition.Create("奥瑞利安·索尔", Role.Mage, Element.Grass));
-            roster.Add(CharacterDefinition.Create("金克丝", Role.Ranger, Element.Water));
+            roster.Add(CharacterDefinition.Create("抱脸虫", Role.Guardian, Element.Fire));
+            roster.Add(CharacterDefinition.Create("肥波", Role.Warrior, Element.Water));
+            roster.Add(CharacterDefinition.Create("吕布", Role.Warrior, Element.Grass));
+            roster.Add(CharacterDefinition.Create("刀哥", Role.Mage, Element.Fire));
+            roster.Add(CharacterDefinition.Create("小海", Role.Mage, Element.Grass));
+            roster.Add(CharacterDefinition.Create("老六", Role.Ranger, Element.Water));
             return roster;
         }
 
@@ -579,20 +579,20 @@ namespace ElementalTactics
         {
             return enemy ? new List<CharacterDefinition>
             {
-                CharacterDefinition.Create("诺克萨斯重卫", Role.Guardian, Element.Water),
-                CharacterDefinition.Create("诺克萨斯突击兵", Role.Warrior, Element.Fire),
-                CharacterDefinition.Create("沃里克·追猎者", Role.Warrior, Element.Grass),
-                CharacterDefinition.Create("诺克萨斯战地医师", Role.Mage, Element.Fire),
-                CharacterDefinition.Create("伊莉丝·蛛群", Role.Ranger, Element.Grass),
-                CharacterDefinition.Create("斯维因·鸦群", Role.Mage, Element.Water)
+                CharacterDefinition.Create("猫叔", Role.Guardian, Element.Water),
+                CharacterDefinition.Create("轮胎", Role.Warrior, Element.Fire),
+                CharacterDefinition.Create("奶豆", Role.Warrior, Element.Grass),
+                CharacterDefinition.Create("瓜子", Role.Mage, Element.Fire),
+                CharacterDefinition.Create("Smudge", Role.Ranger, Element.Grass),
+                CharacterDefinition.Create("刘二豆", Role.Mage, Element.Water)
             } : new List<CharacterDefinition>
             {
-                CharacterDefinition.Create("布隆", Role.Guardian, Element.Grass),
-                CharacterDefinition.Create("亚索", Role.Warrior, Element.Fire),
-                CharacterDefinition.Create("蕾欧娜", Role.Guardian, Element.Water),
-                CharacterDefinition.Create("拉克丝", Role.Mage, Element.Water),
-                CharacterDefinition.Create("艾希", Role.Ranger, Element.Grass),
-                CharacterDefinition.Create("图奇", Role.Ranger, Element.Fire)
+                CharacterDefinition.Create("二胖", Role.Guardian, Element.Grass),
+                CharacterDefinition.Create("老吴", Role.Warrior, Element.Fire),
+                CharacterDefinition.Create("大喵", Role.Guardian, Element.Water),
+                CharacterDefinition.Create("狗哥", Role.Mage, Element.Water),
+                CharacterDefinition.Create("小飞机", Role.Ranger, Element.Grass),
+                CharacterDefinition.Create("响尾蛇", Role.Ranger, Element.Fire)
             };
         }
     }

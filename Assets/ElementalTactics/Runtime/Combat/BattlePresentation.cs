@@ -49,11 +49,15 @@ namespace ElementalTactics
             Transform parent = owner.combatRoot.transform;
             var wash = parent.Find("Combat Wash"); if (wash != null) wash.GetComponent<Image>().color = Navy;
             var arena = parent.Find("Battle Arena Artwork");
-            if (arena == null) arena = ResourceArtwork.Create(parent, "Battle Arena Artwork", "BattlePresentation/Arena", Vector2.zero, new Vector2(900,1600)).transform;
+            if (arena == null) arena = ResourceArtwork.Create(parent, "Battle Arena Artwork", "MapUI/Courtyard", Vector2.zero, new Vector2(900,1600), true).transform;
+            var backdrop = arena.GetComponent<ResourceArtwork>();
+            backdrop.cropToFill = true;
+            backdrop.SetPath("MapUI/Courtyard");
+            backdrop.color = new Color(.32f,.43f,.44f,1);
             arena.SetAsFirstSibling(); if (wash != null) wash.SetAsFirstSibling();
             foreach (string old in new[] { "Combat Divider", "Battle Rule Hint", "Combat Footer" })
             { var child = parent.Find(old); if (child != null) child.gameObject.SetActive(false); }
-            PlaceLabel(parent, "Combat Chapter", new Vector2(-292,763), new Vector2(245,40), 25, Gold, "符文远征");
+            PlaceLabel(parent, "Combat Chapter", new Vector2(-292,763), new Vector2(245,40), 25, Gold, "猫咪小队");
             PlaceLabel(parent, "Combat Phase", new Vector2(-292,738), new Vector2(245,18), 13, PrototypeUI.Hex("9AAFC0"), "自动战斗");
             PlaceLabel(parent, "Combat Round", new Vector2(0,760), new Vector2(280,45), 27, Ivory);
             owner.roundLabel.alignment = TextAnchor.MiddleCenter;
