@@ -14,7 +14,7 @@ namespace ElementalTactics.Editor
     [InitializeOnLoad]
     public static class StageShieldValidation
     {
-        const string Output = "Temp/StageShieldValidation/";
+        const string Output = "D:/自走棋/outputs/stage-population-20261105/";
         static int checks;
         static StageShieldValidation() { EditorApplication.update += Poll; }
         static void Poll()
@@ -29,7 +29,6 @@ namespace ElementalTactics.Editor
         [MenuItem("Tools/Elemental Tactics/Validate Stage Portrait and Shield")]
         public static void Run()
         {
-            Directory.CreateDirectory(Output);
             try
             {
                 checks = 0;
@@ -38,13 +37,13 @@ namespace ElementalTactics.Editor
                 var balance = HandbookBalanceConfig.Current;
                 foreach (var battle in GameContent.Battles.rows) StageRules.ValidatePopulation(battle, GameContent.Nodes.rows, GameContent.Floors.rows, id => balance.Unit(id)?.quality);
                 var basic = new BattleRecord { id = "TEST", slot1 = "N" };
-                var nodes = new[] { new NodeRecord { contentId = "TEST", type = NodeKind.Battle, minFloor = 1, maxFloor = 1, minRow = 3, maxRow = 3 } };
+                var nodes = new[] { new NodeRecord { contentId = "TEST", type = NodeKind.Battle, minFloor = 1, maxFloor = 1, maxRow = 3 } };
                 Reject(() => StageRules.ValidatePopulation(basic, nodes, GameContent.Floors.rows, id => "普通"), "普通敌人不足时必须拒绝");
                 basic.slot2 = basic.slot3 = "N"; StageRules.ValidatePopulation(basic, nodes, GameContent.Floors.rows, id => "普通");
                 basic.slot2 = basic.slot3 = ""; StageRules.ValidatePopulation(basic, nodes, GameContent.Floors.rows, id => "精英");
                 StageRules.ValidatePopulation(basic, nodes, GameContent.Floors.rows, id => "Boss");
                 Reject(() => StageRules.ValidatePopulation(basic, nodes, GameContent.Floors.rows, id => null), "分类缺失必须拒绝");
-                Check(GameContent.Battles.Get("BATTLE_001").Slots.Count(id => id == "ENEMY_001") == 6, "BATTLE_001 应有六个奶豆");
+                Check(GameContent.Battles.Get("BATTLE_001").Slots.Count(id => !string.IsNullOrEmpty(id)) == 6, "林缘需要六名敌人");
                 
                 var floors = GameContent.Floors.rows;
                 foreach (int row in new[] { 1, 2, 5, 6, 7 })
@@ -61,8 +60,8 @@ namespace ElementalTactics.Editor
                 var shorterFloors = new[] { new FloorRecord { floor = 1, rows = 2 }, new FloorRecord { floor = 2, rows = 4 } };
                 later.minRow = later.maxRow = 1;
                 Check(StageRules.MinimumPopulation(basic, new[] { later }, shorterFloors) == 3, "跨层累计须读取楼层实际排数");
-                Check(GameContent.Battles.Get("BATTLE_002").Slots.Count(id => !string.IsNullOrEmpty(id)) == 6, "BATTLE_002 应有六名对手");
-                Check(GameContent.Battles.Get("BATTLE_013").Slots.Count(id => !string.IsNullOrEmpty(id)) == 2, "BATTLE_013 应有两名对手");
+                Check(GameContent.Battles.Get("BATTLE_002").Slots.Count(id => !string.IsNullOrEmpty(id)) == 6, "湿地需要六名");
+                Check(GameContent.Battles.Get("BATTLE_013").Slots.Count(id => !string.IsNullOrEmpty(id)) == 2, "林口需要两名");
                 int notFirst = 0;
                 var portraitMethod = typeof(MapController).GetMethod("PortraitUnit", BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
                 var difficultyField = typeof(AdventureRun).GetField("<Difficulty>k__BackingField", BindingFlags.NonPublic | BindingFlags.Static);
@@ -118,7 +117,7 @@ namespace ElementalTactics.Editor
                 var cam = cameraObject.AddComponent<Camera>(); cam.scene = scene; cam.orthographic = true; cam.orthographicSize = 350;
                 cam.transform.position = new Vector3(0, 0, -10); cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = PrototypeUI.Hex("101E30");
                 canvas.worldCamera = cam;
-                var def = GameContent.Characters.Get("HERO_001").Create();
+                var def = GameContent.Characters.rows.First(u => u.name.Contains("亚索")).Create();
                 var card = PrototypeUI.CreateFormationCard(go.transform, "Shield Sample", Vector2.zero, def, 250);
                 var fighter = new Fighter(def, false, 0);
                 fighter.health = def.maxHealth / 4; fighter.shield = def.maxHealth / 2;

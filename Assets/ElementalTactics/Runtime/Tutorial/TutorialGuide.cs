@@ -77,12 +77,12 @@ namespace ElementalTactics
             if (scene == "MainScene")
             {
                 if (!TutorialRun.ShowHome) return null;
-                return Unseen("home.welcome", "欢迎来到基米尖塔", "先认识主城，再完成一张只有四个节点的练习地图。\n战斗 → 事件 → 商店 → Boss\n教学中的伙伴、金币和道具只用于练习。")
-                    ?? Unseen("home.profile", "主城与领队信息", "上方显示你的领队身份。真正参与战斗的是冒险中的伙伴；生命、攻击、防御、速度和技能会在布阵时逐项说明。", "Profile Bar")
-                    ?? Unseen("home.codex", "战前查阅图鉴", "点击下方的图鉴卡片，查看伙伴的属性和技能、对手的招式，或道具的被动加成。", "Hero Codex")
-                    ?? Unseen("home.tools", "常用入口", "成就记录正式冒险的历程；设置可调整声音与画面。右上角可返回标题，主城的“新手教程”入口可随时重新练习。", "Settings House")
-                    ?? Unseen("home.difficulty", "开始前选择难度", "下方可选择正式对战难度，开始后本局固定。新手练习使用单独的低难度关卡，完成后再开启正式冒险。", "Difficulty Entry")
-                    ?? new Step("home.start", "出发，进入哈气练习", "请点击右下角的对战按钮。\n这次会进入专用教学地图；如已有正式冒险，将为你保留原来的进度。", "Start Adventure", true);
+                return Unseen("home.welcome", "欢迎来到符文远征", "先认识主城，再完成一张只有四个节点的练习地图。\n战斗 → 事件 → 商店 → Boss\n教学中的伙伴、金币和道具只用于练习。")
+                    ?? Unseen("home.profile", "主城与弈士信息", "上方显示你的弈士身份。真正参与战斗的是冒险中的伙伴；生命、攻击、防御、速度和技能会在布阵时逐项说明。", "Profile Bar")
+                    ?? Unseen("home.codex", "三座图鉴，随时查阅", "角色图鉴查看伙伴属性与技能；敌人图鉴帮助判断敌情；道具图鉴介绍被动加成。点击对应建筑即可查阅。", "Hero Codex")
+                    ?? Unseen("home.tools", "常用入口", "成就记录正式远征的历程；设置可调整声音与画面。右上角可返回标题，主城的“新手教程”入口可随时重新练习。", "Settings House")
+                    ?? Unseen("home.difficulty", "开始前选择难度", "下方可选择正式远征难度，开始后本局固定。新手练习使用单独的低难度关卡，完成后再开启正式冒险。", "Difficulty Entry")
+                    ?? new Step("home.start", "出发，进入新手地图", "请点击右下角的冒险按钮。\n这次会进入专用教学地图；如已有正式冒险，将为你保留原来的进度。", "Start Adventure", true);
             }
             if (!TutorialRun.Active) return null;
             if (RewardFlow.Pending != null)
@@ -92,13 +92,13 @@ namespace ElementalTactics
             if (scene == "LevelScene") return ResolveBattle();
             if (scene != "MapScene") return null;
             if (TutorialRun.Finished)
-                return new Step("complete", "新手试炼完成", "你已掌握：伙伴属性与克制、布阵和自动战斗、事件抉择、商店与背包，以及地图常用按钮。\n返回主城后，即可开始或继续正式冒险。");
+                return new Step("complete", "新手试炼完成", "你已掌握：伙伴属性与克制、布阵和自动战斗、事件抉择、商店与背包，以及地图常用按钮。\n返回主城后，即可开始或继续正式远征。");
             if (MapRun.Pending >= 0)
             {
                 var node = MapRun.Nodes[MapRun.Pending];
                 if (node.Definition.type == NodeKind.Event)
                     return Unseen("event.intro", "事件：阅读故事，作出选择", "每个选项下方都写明结果。邀请伙伴或领取补给都能继续，不需要战斗。选择后立即生效，并完成当前节点。", "Event Story")
-                        ?? new Step("event.choose", "选择你需要的帮助", "请从两个选项中选择一个。\n想练习多角色布阵，可以邀请二胖同行。", "Event Choices Viewport", true);
+                        ?? new Step("event.choose", "选择你需要的帮助", "请从两个选项中选择一个。\n想练习多角色布阵，可以邀请布隆同行。", "Event Choices Viewport", true);
                 if (node.Definition.type == NodeKind.Shop) return ResolveShop();
             }
             var intro = Unseen("map.route", "认识你的练习路线", "这里依次是：战斗、事件、商店和Boss。\n连线箭头表示前进方向，完成当前节点才能解锁下一个。亮起的节点可以点击。", "Map Viewport")
@@ -121,12 +121,12 @@ namespace ElementalTactics
             var intro = Unseen("shop.intro", "商店：花费金币强化队伍", "商品会显示价格、效果和库存。道具购入后进入背包，伙伴加入候补；经验购买后立即获得。", "Shop Wallet");
             if (intro != null) return intro;
             if (!TutorialRun.HasSeen("shop.buy"))
-                return new Step("shop.buy", "购买一把突袭大剑", "请点击突袭大剑的购买按钮，花费15金币。\n它会提高全队攻击力，下一场布阵即可看到加成。", "Buy " + TutorialContent.SwordGood, true);
+                return new Step("shop.buy", "购买一把暴风大剑", "请点击暴风大剑的购买按钮，花费15金币。\n它会提高全队攻击力，下一场布阵即可看到加成。", "Buy " + TutorialContent.SwordGood, true);
             if (InventoryUI.IsOpen)
-                return Unseen("shop.bag.info", "背包：道具持有即生效", "突袭大剑已经入包。点击道具可查看介绍和当前总加成；被动道具无需手动装备，同名道具可以叠加。", "Inventory Detail Paper")
+                return Unseen("shop.bag.info", "背包：道具持有即生效", "暴风大剑已经入包。点击道具可查看介绍和当前总加成；被动道具无需手动装备，同名道具可以叠加。", "Inventory Detail Paper")
                     ?? new Step("shop.bag.close", "返回商店", "点击背包的关闭按钮，继续学习商店操作。", "Close Inventory", true);
             if (!TutorialRun.HasSeen("shop.bag.open"))
-                return new Step("shop.bag.open", "打开背包检查道具", "点击“背包”，查看刚购买的突袭大剑。", "Open Inventory", true);
+                return new Step("shop.bag.open", "打开背包检查道具", "点击“背包”，查看刚购买的暴风大剑。", "Open Inventory", true);
             return Unseen("shop.refresh", "刷新与库存", "“刷新货物”会消耗金币，后续刷新费用递增。正式商店会重抽随机货物并补满库存；教学商店固定出售这三种商品，刷新会补货。", "Refresh Shop")
                 ?? new Step("shop.leave", "补给完成，准备挑战Boss", "点击“结束购物”返回地图，解锁最后的Boss节点。", "Leave Shop", true);
         }
@@ -152,12 +152,12 @@ namespace ElementalTactics
                     return new Step("boss.inspect", "选择阵位，让伙伴上阵", "属性已包含背包道具的加成。\n点击空阵位可让选中的伙伴上阵；点击其他已占用阵位可交换或替换。也可取消选择，继续调整阵容。", "Preparation Interface", true);
                 if (formation.enemyOverlay.activeInHierarchy)
                     return new Step("boss.close.enemy", "首领情报", "点击敌人查看其技能与护盾机制。准备好后返回布阵。", "Enemy Intelligence Popup", true);
-                return Unseen("boss.intro", "Boss：综合运用所学", "猫叔每两次行动生成25护盾。可先查看敌情，给高生命伙伴安排前排，再让输出伙伴在后排攻击。", "Enemy Intelligence")
-                    ?? Unseen("boss.formation", "把新伙伴加入阵容", "事件或商店获得的伙伴会留在下方候补。点击伙伴，再点击阵位即可上阵；也可长按拖动。突袭大剑的全队攻击加成已应用。", formation.rosterScroll.viewport.name)
-                    ?? new Step("boss.start", "挑战猫叔", "布阵完成后点击“开始战斗”。如需调整，点击候补伙伴和阵位；也可以查看敌方情报。", "Preparation Interface", true);
+                return Unseen("boss.intro", "Boss：综合运用所学", "林地守关者每两次行动生成25护盾。可先查看敌情，给高生命伙伴安排前排，再让输出伙伴在后排攻击。", "Enemy Intelligence")
+                    ?? Unseen("boss.formation", "把新伙伴加入阵容", "事件或商店获得的伙伴会留在下方候补。点击伙伴，再点击阵位即可上阵；也可长按拖动。暴风大剑的全队攻击加成已应用。", formation.rosterScroll.viewport.name)
+                    ?? new Step("boss.start", "挑战林地守关者", "布阵完成后点击“开始战斗”。如需调整，点击候补伙伴和阵位；也可以查看敌方情报。", "Preparation Interface", true);
             }
             if (!TutorialRun.HasSeen("prep.inspect"))
-                return new Step("prep.inspect", "先认识你的伙伴", "上方是六个阵位。老吴已经上阵，请点击他的卡片，打开属性与技能详情。", formation.slotCards[0].name, true);
+                return new Step("prep.inspect", "先认识你的伙伴", "上方是六个阵位。亚索已经上阵，请点击他的卡片，打开属性与技能详情。", formation.slotCards[0].name, true);
             if (formation.informationWindow.activeInHierarchy)
                 return Unseen("prep.stats", "四项基础属性", "生命：能够承受多少伤害。\n攻击：影响输出；防御：降低受到的伤害。\n速度：决定每回合行动的先后顺序。", formation.informationStats.name)
                     ?? Unseen("prep.element", "属性克制与职业", "火克草、草克水、水克火。克制伤害×1.25，被克制时×0.8。战士、法师、盾卫和射手各有不同技能与职责。", formation.informationTitle.name)
@@ -168,7 +168,7 @@ namespace ElementalTactics
             if (!TutorialRun.HasSeen("prep.enemy"))
                 return new Step("prep.enemy", "先看敌方情报", "开战前点击“敌方情报”，了解对方阵容、属性和技能，再决定站位。", "Enemy Intelligence", true);
             if (formation.enemyOverlay.activeInHierarchy)
-                return Unseen("prep.enemy.info", "知己知彼", "点击敌人卡片可以查看属性、技能和特性。第一场只有一名陪练奶豆，适合熟悉基本战斗。", formation.enemyDetails.name)
+                return Unseen("prep.enemy.info", "知己知彼", "点击敌人卡片可以查看属性、技能和特性。第一场只有一名较弱的训练守卫，适合熟悉基本战斗。", formation.enemyDetails.name)
                     ?? new Step("prep.enemy.close", "返回并开始练习", "点击“返回布阵”，然后准备开战。", formation.closeEnemyButton.name, true);
             return new Step("prep.start", "开始第一场战斗", "至少保留一名伙伴上阵，然后点击“开始战斗”。战斗会自动进行。", "Start Battle", true);
         }
@@ -193,7 +193,7 @@ namespace ElementalTactics
             PrototypeUI.Panel("Tail Inset", speechTail, Vector2.zero, new Vector2(20, 20), PrototypeUI.Hex("102737"));
             card = PrototypeUI.Panel("Tutorial Card", overlay, Vector2.zero, new Vector2(790, 280), PrototypeUI.Hex("102737")).rectTransform;
             card.GetComponent<Image>().raycastTarget = true;
-            string chapter = scene == "MainScene" ? "认识主城" : "新手冒险 · " + Math.Min(4, MapRun.ClearedCount + 1) + " / 4";
+            string chapter = scene == "MainScene" ? "认识主城" : "新手远征 · " + Math.Min(4, MapRun.ClearedCount + 1) + " / 4";
             var body = Label("Tutorial Body", step.Body, Vector2.zero, new Vector2(590, 150), 22, MapPresentation.Ivory);
             body.alignment = TextAnchor.UpperLeft;
             float bodyHeight = Mathf.Max(80, body.preferredHeight + 8);
@@ -202,8 +202,8 @@ namespace ElementalTactics
             PrototypeUI.Border(card, card.sizeDelta, PrototypeUI.Hex("A68A52"));
             ResourceArtwork.Create(card, "Tutorial Ahri Portrait", GameContent.Characters.Get("HERO_010").imagePath,
                 new Vector2(-318, height / 2 - 82), new Vector2(112, 112), true);
-            Label("Tutorial Speaker", "刀哥", new Vector2(-318, height / 2 - 157), new Vector2(126, 36), 23, MapPresentation.Gold);
-            var chapterLabel = Label("Tutorial Chapter", "刀哥 · " + chapter, new Vector2(64, height / 2 - 28), new Vector2(590, 30), 17, MapPresentation.Gold);
+            Label("Tutorial Speaker", "阿狸", new Vector2(-318, height / 2 - 157), new Vector2(126, 36), 23, MapPresentation.Gold);
+            var chapterLabel = Label("Tutorial Chapter", "阿狸 · " + chapter, new Vector2(64, height / 2 - 28), new Vector2(590, 30), 17, MapPresentation.Gold);
             chapterLabel.alignment = TextAnchor.MiddleLeft;
             var titleLabel = Label("Tutorial Title", step.Title, new Vector2(64, height / 2 - 66), new Vector2(590, 44), 26, MapPresentation.Ivory);
             titleLabel.alignment = TextAnchor.MiddleLeft;

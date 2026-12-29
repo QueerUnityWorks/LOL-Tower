@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rows:
   - id: SHOP_001
-    name: "\u732B\u820D\u5668\u6750\u94FA"
-    description: "\u732B\u722C\u67B6\u65C1\u6446\u6EE1\u4E86\u8BAD\u7EC3\u5668\u6750\uFF0C\u9009\u597D\u88C5\u5907\u518D\u53BB\u70ED\u8EAB\u3002"
+    name: "\u5965\u6069\u953B\u7089"
+    description: "\u5965\u6069\u68C0\u67E5\u65B0\u953B\u9020\u7684\u88C5\u5907\u3002\u6D77\u514B\u65AF\u6C34\u6676\u7167\u4EAE\u4E0B\u4E00\u6BB5\u8FDC\u5F81\u3002"
     background: EventCG/village
     offerCount: 9
     refreshCost: 15
@@ -23,7 +23,7 @@ MonoBehaviour:
     goods:
     - id: GOOD_EXP1
       shopId: SHOP_001
-      name: "\u8BAD\u7EC3\u7B14\u8BB0"
+      name: "\u6D77\u514B\u65AF\u7ECF\u9A8C\u5B9D\u5178"
       effectId: FX_EXP40
       price: 20
       stock: 3
@@ -32,7 +32,7 @@ MonoBehaviour:
       isFixed: 1
     - id: GOOD_I1_1
       shopId: SHOP_001
-      name: "\u8F6F\u57AB\u8170\u5E26"
+      name: "\u5DE8\u4EBA\u8170\u5E26"
       effectId: FX_ITEM01
       price: 12
       stock: 3
@@ -41,7 +41,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I1_2
       shopId: SHOP_001
-      name: "\u6C34\u6676\u62A4\u8155"
+      name: "\u6676\u4F53\u62A4\u8155"
       effectId: FX_ITEM02
       price: 25
       stock: 1
@@ -50,7 +50,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I1_3
       shopId: SHOP_001
-      name: "\u7A81\u88AD\u5927\u5251"
+      name: "\u66B4\u98CE\u5927\u5251"
       effectId: FX_ITEM03
       price: 25
       stock: 1
@@ -59,7 +59,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I1_4
       shopId: SHOP_001
-      name: "\u5F39\u529B\u5F13"
+      name: "\u53CD\u66F2\u4E4B\u5F13"
       effectId: FX_ITEM04
       price: 12
       stock: 1
@@ -68,7 +68,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I1_5
       shopId: SHOP_001
-      name: "\u53CC\u62CD\u722A\u5203"
+      name: "\u9B3C\u7D22\u7684\u72C2\u66B4\u4E4B\u5203"
       effectId: FX_ITEM05
       price: 55
       stock: 1
@@ -77,7 +77,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I1_6
       shopId: SHOP_001
-      name: "\u7F16\u7EC7\u62A4\u7532"
+      name: "\u9501\u5B50\u7532"
       effectId: FX_ITEM06
       price: 25
       stock: 1
@@ -86,7 +86,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H1_1
       shopId: SHOP_001
-      name: "\u8001\u5434"
+      name: "\u4E9A\u7D22"
       effectId: FX_SHOP_H1
       price: 35
       stock: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H1_2
       shopId: SHOP_001
-      name: "\u4E8C\u80D6"
+      name: "\u5E03\u9686"
       effectId: FX_SHOP_H2
       price: 35
       stock: 1
@@ -104,7 +104,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H1_5
       shopId: SHOP_001
-      name: "\u5927\u55B5"
+      name: "\u857E\u6B27\u5A1C"
       effectId: FX_SHOP_H5
       price: 60
       stock: 1
@@ -113,7 +113,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H1_6
       shopId: SHOP_001
-      name: "\u54CD\u5C3E\u86C7"
+      name: "\u56FE\u5947"
       effectId: FX_SHOP_H6
       price: 60
       stock: 1
@@ -122,7 +122,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H1_9
       shopId: SHOP_001
-      name: "\u5415\u5E03"
+      name: "\u6613"
       effectId: FX_SHOP_H9
       price: 95
       stock: 1
@@ -131,7 +131,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H1_10
       shopId: SHOP_001
-      name: "\u5200\u54E5"
+      name: "\u963F\u72F8"
       effectId: FX_SHOP_H10
       price: 95
       stock: 1
@@ -140,7 +140,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_007
       shopId: SHOP_001
-      name: "\u6674\u5149\u62A4\u76D2"
+      name: "\u94A2\u94C1\u70C8\u9633\u4E4B\u5323"
       effectId: FX_ITEM007
       price: 15
       stock: 1
@@ -149,7 +149,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_008
       shopId: SHOP_001
-      name: "\u6025\u6551\u94C3"
+      name: "\u6551\u8D4E"
       effectId: FX_ITEM008
       price: 30
       stock: 1
@@ -158,7 +158,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_009
       shopId: SHOP_001
-      name: "\u9C7C\u5E72\u77ED\u5251"
+      name: "\u996E\u8840\u5251"
       effectId: FX_ITEM009
       price: 30
       stock: 1
@@ -167,7 +167,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_010
       shopId: SHOP_001
-      name: "\u8BAD\u7EC3\u957F\u5251"
+      name: "\u957F\u5251"
       effectId: FX_ITEM010
       price: 15
       stock: 1
@@ -176,7 +176,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_011
       shopId: SHOP_001
-      name: "\u523A\u7403\u80CC\u5FC3"
+      name: "\u68D8\u523A\u80CC\u5FC3"
       effectId: FX_ITEM011
       price: 30
       stock: 1
@@ -185,7 +185,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_012
       shopId: SHOP_001
-      name: "\u53D1\u7403\u70AE"
+      name: "\u75BE\u5C04\u706B\u70AE"
       effectId: FX_ITEM012
       price: 30
       stock: 1
@@ -194,7 +194,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_013
       shopId: SHOP_001
-      name: "\u539A\u7ED2\u62A4\u7532"
+      name: "\u72C2\u5F92\u94E0\u7532"
       effectId: FX_ITEM013
       price: 65
       stock: 1
@@ -203,7 +203,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_014
       shopId: SHOP_001
-      name: "\u732B\u722A\u5229\u5203"
+      name: "\u65E0\u5C3D\u4E4B\u5203"
       effectId: FX_ITEM014
       price: 65
       stock: 1
@@ -212,7 +212,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_015
       shopId: SHOP_001
-      name: "\u5CA9\u677F\u62A4\u7532"
+      name: "\u77F3\u50CF\u9B3C\u77F3\u677F\u7532"
       effectId: FX_ITEM015
       price: 65
       stock: 1
@@ -221,7 +221,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_016
       shopId: SHOP_001
-      name: "\u63D0\u795E\u80CC\u5FC3"
+      name: "\u632F\u594B\u76D4\u7532"
       effectId: FX_ITEM016
       price: 65
       stock: 1
@@ -230,7 +230,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I1_017
       shopId: SHOP_001
-      name: "\u732B\u722A\u5F39\u5C04\u5668"
+      name: "\u6D77\u514B\u65AF\u79D1\u6280\u67AA\u5203"
       effectId: FX_ITEM017
       price: 65
       stock: 1
@@ -248,7 +248,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_019
       shopId: SHOP_001
-      name: "\u68EE\u6797\u5FBD\u7AE0"
+      name: "\u81EA\u7136\u4E4B\u529B"
       effectId: FX_GIVE_19
       price: 80
       stock: 1
@@ -257,7 +257,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_020
       shopId: SHOP_001
-      name: "\u78E8\u722A\u77F3"
+      name: "\u66B4\u98CE\u78E8\u783A\u77F3"
       effectId: FX_GIVE_20
       price: 45
       stock: 1
@@ -266,7 +266,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_021
       shopId: SHOP_001
-      name: "\u5706\u76D8\u76FE"
+      name: "\u5B88\u62A4\u8005\u4E4B\u76FE"
       effectId: FX_GIVE_21
       price: 20
       stock: 1
@@ -275,7 +275,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_022
       shopId: SHOP_001
-      name: "\u8F7B\u4FBF\u8DD1\u978B"
+      name: "\u8F7B\u7075\u4E4B\u9774"
       effectId: FX_GIVE_22
       price: 20
       stock: 1
@@ -284,7 +284,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_023
       shopId: SHOP_001
-      name: "\u591C\u8DD1\u62A4\u5203"
+      name: "\u591C\u4E4B\u950B\u5203"
       effectId: FX_GIVE_23
       price: 45
       stock: 1
@@ -293,7 +293,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_024
       shopId: SHOP_001
-      name: "\u56DE\u6625\u540A\u5760"
+      name: "\u518D\u751F\u5760\u9970"
       effectId: FX_GIVE_24
       price: 45
       stock: 1
@@ -302,7 +302,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_025
       shopId: SHOP_001
-      name: "\u8089\u57AB\u624B\u5957"
+      name: "\u6B63\u4E49\u4E4B\u624B"
       effectId: FX_GIVE_25
       price: 45
       stock: 1
@@ -311,7 +311,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_026
       shopId: SHOP_001
-      name: "\u51B3\u80DC\u77ED\u5203"
+      name: "\u6B7B\u4EA1\u4E4B\u5203"
       effectId: FX_GIVE_26
       price: 80
       stock: 1
@@ -320,7 +320,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_027
       shopId: SHOP_001
-      name: "\u731B\u517D\u722A\u5957"
+      name: "\u5DE8\u9F99\u4E4B\u722A"
       effectId: FX_GIVE_27
       price: 80
       stock: 1
@@ -329,7 +329,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_028
       shopId: SHOP_001
-      name: "\u961F\u957F\u76FE\u5FBD"
+      name: "\u5723\u76FE\u4F7F\u7684\u8A93\u7EA6"
       effectId: FX_GIVE_28
       price: 80
       stock: 1
@@ -338,7 +338,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_029
       shopId: SHOP_001
-      name: "\u53CC\u51FB\u8282\u62CD\u5668"
+      name: "\u6D77\u514B\u65AF\u8FDE\u51FB\u6838\u5FC3"
       effectId: FX_GIVE_29
       price: 80
       stock: 1
@@ -347,7 +347,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_001_ITEM_030
       shopId: SHOP_001
-      name: "\u9732\u53F0\u795D\u798F"
+      name: "\u661F\u754C\u8D50\u798F"
       effectId: FX_GIVE_30
       price: 80
       stock: 1
@@ -355,8 +355,8 @@ MonoBehaviour:
       weight: 1
       isFixed: 0
   - id: SHOP_002
-    name: "\u7EB8\u7BB1\u96C6\u5E02"
-    description: "\u6CBF\u7740\u5F69\u65D7\u901B\u4E00\u5708\uFF0C\u627E\u627E\u9002\u5408\u4E0B\u4E00\u573A\u7684\u8865\u7ED9\u3002"
+    name: "\u76AE\u5C14\u7279\u6C83\u592B\u96C6\u5E02"
+    description: "\u76AE\u5C14\u7279\u6C83\u592B\u5546\u65C5\u5907\u9F50\u88C5\u5907\u4E0E\u7814\u4E60\u5FC3\u5F97\u3002\u9009\u62E9\u9002\u5408\u8FD9\u652F\u961F\u4F0D\u7684\u8D27\u7269\u3002"
     background: EventCG/tempest
     offerCount: 9
     refreshCost: 15
@@ -364,7 +364,7 @@ MonoBehaviour:
     goods:
     - id: GOOD_EXP2
       shopId: SHOP_002
-      name: "\u8BAD\u7EC3\u7B14\u8BB0"
+      name: "\u6D77\u514B\u65AF\u7ECF\u9A8C\u5B9D\u5178"
       effectId: FX_EXP40
       price: 20
       stock: 3
@@ -373,7 +373,7 @@ MonoBehaviour:
       isFixed: 1
     - id: GOOD_I2_1
       shopId: SHOP_002
-      name: "\u8F6F\u57AB\u8170\u5E26"
+      name: "\u5DE8\u4EBA\u8170\u5E26"
       effectId: FX_ITEM01
       price: 12
       stock: 3
@@ -382,7 +382,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I2_2
       shopId: SHOP_002
-      name: "\u6C34\u6676\u62A4\u8155"
+      name: "\u6676\u4F53\u62A4\u8155"
       effectId: FX_ITEM02
       price: 25
       stock: 1
@@ -391,7 +391,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I2_3
       shopId: SHOP_002
-      name: "\u7A81\u88AD\u5927\u5251"
+      name: "\u66B4\u98CE\u5927\u5251"
       effectId: FX_ITEM03
       price: 25
       stock: 1
@@ -400,7 +400,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I2_4
       shopId: SHOP_002
-      name: "\u5F39\u529B\u5F13"
+      name: "\u53CD\u66F2\u4E4B\u5F13"
       effectId: FX_ITEM04
       price: 12
       stock: 1
@@ -409,7 +409,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I2_5
       shopId: SHOP_002
-      name: "\u53CC\u62CD\u722A\u5203"
+      name: "\u9B3C\u7D22\u7684\u72C2\u66B4\u4E4B\u5203"
       effectId: FX_ITEM05
       price: 55
       stock: 1
@@ -418,7 +418,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I2_6
       shopId: SHOP_002
-      name: "\u7F16\u7EC7\u62A4\u7532"
+      name: "\u9501\u5B50\u7532"
       effectId: FX_ITEM06
       price: 25
       stock: 1
@@ -427,7 +427,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H2_1
       shopId: SHOP_002
-      name: "\u8001\u5434"
+      name: "\u4E9A\u7D22"
       effectId: FX_SHOP_H1
       price: 35
       stock: 1
@@ -436,7 +436,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H2_2
       shopId: SHOP_002
-      name: "\u4E8C\u80D6"
+      name: "\u5E03\u9686"
       effectId: FX_SHOP_H2
       price: 35
       stock: 1
@@ -445,7 +445,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H2_5
       shopId: SHOP_002
-      name: "\u5927\u55B5"
+      name: "\u857E\u6B27\u5A1C"
       effectId: FX_SHOP_H5
       price: 60
       stock: 1
@@ -454,7 +454,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H2_6
       shopId: SHOP_002
-      name: "\u54CD\u5C3E\u86C7"
+      name: "\u56FE\u5947"
       effectId: FX_SHOP_H6
       price: 60
       stock: 1
@@ -463,7 +463,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H2_9
       shopId: SHOP_002
-      name: "\u5415\u5E03"
+      name: "\u6613"
       effectId: FX_SHOP_H9
       price: 95
       stock: 1
@@ -472,7 +472,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H2_10
       shopId: SHOP_002
-      name: "\u5200\u54E5"
+      name: "\u963F\u72F8"
       effectId: FX_SHOP_H10
       price: 95
       stock: 1
@@ -481,7 +481,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_007
       shopId: SHOP_002
-      name: "\u6674\u5149\u62A4\u76D2"
+      name: "\u94A2\u94C1\u70C8\u9633\u4E4B\u5323"
       effectId: FX_ITEM007
       price: 15
       stock: 1
@@ -490,7 +490,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_008
       shopId: SHOP_002
-      name: "\u6025\u6551\u94C3"
+      name: "\u6551\u8D4E"
       effectId: FX_ITEM008
       price: 30
       stock: 1
@@ -499,7 +499,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_009
       shopId: SHOP_002
-      name: "\u9C7C\u5E72\u77ED\u5251"
+      name: "\u996E\u8840\u5251"
       effectId: FX_ITEM009
       price: 30
       stock: 1
@@ -508,7 +508,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_010
       shopId: SHOP_002
-      name: "\u8BAD\u7EC3\u957F\u5251"
+      name: "\u957F\u5251"
       effectId: FX_ITEM010
       price: 15
       stock: 1
@@ -517,7 +517,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_011
       shopId: SHOP_002
-      name: "\u523A\u7403\u80CC\u5FC3"
+      name: "\u68D8\u523A\u80CC\u5FC3"
       effectId: FX_ITEM011
       price: 30
       stock: 1
@@ -526,7 +526,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_012
       shopId: SHOP_002
-      name: "\u53D1\u7403\u70AE"
+      name: "\u75BE\u5C04\u706B\u70AE"
       effectId: FX_ITEM012
       price: 30
       stock: 1
@@ -535,7 +535,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_013
       shopId: SHOP_002
-      name: "\u539A\u7ED2\u62A4\u7532"
+      name: "\u72C2\u5F92\u94E0\u7532"
       effectId: FX_ITEM013
       price: 65
       stock: 1
@@ -544,7 +544,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_014
       shopId: SHOP_002
-      name: "\u732B\u722A\u5229\u5203"
+      name: "\u65E0\u5C3D\u4E4B\u5203"
       effectId: FX_ITEM014
       price: 65
       stock: 1
@@ -553,7 +553,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_015
       shopId: SHOP_002
-      name: "\u5CA9\u677F\u62A4\u7532"
+      name: "\u77F3\u50CF\u9B3C\u77F3\u677F\u7532"
       effectId: FX_ITEM015
       price: 65
       stock: 1
@@ -562,7 +562,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_016
       shopId: SHOP_002
-      name: "\u63D0\u795E\u80CC\u5FC3"
+      name: "\u632F\u594B\u76D4\u7532"
       effectId: FX_ITEM016
       price: 65
       stock: 1
@@ -571,7 +571,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I2_017
       shopId: SHOP_002
-      name: "\u732B\u722A\u5F39\u5C04\u5668"
+      name: "\u6D77\u514B\u65AF\u79D1\u6280\u67AA\u5203"
       effectId: FX_ITEM017
       price: 65
       stock: 1
@@ -589,7 +589,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_019
       shopId: SHOP_002
-      name: "\u68EE\u6797\u5FBD\u7AE0"
+      name: "\u81EA\u7136\u4E4B\u529B"
       effectId: FX_GIVE_19
       price: 85
       stock: 1
@@ -598,7 +598,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_020
       shopId: SHOP_002
-      name: "\u78E8\u722A\u77F3"
+      name: "\u66B4\u98CE\u78E8\u783A\u77F3"
       effectId: FX_GIVE_20
       price: 50
       stock: 1
@@ -607,7 +607,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_021
       shopId: SHOP_002
-      name: "\u5706\u76D8\u76FE"
+      name: "\u5B88\u62A4\u8005\u4E4B\u76FE"
       effectId: FX_GIVE_21
       price: 25
       stock: 1
@@ -616,7 +616,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_022
       shopId: SHOP_002
-      name: "\u8F7B\u4FBF\u8DD1\u978B"
+      name: "\u8F7B\u7075\u4E4B\u9774"
       effectId: FX_GIVE_22
       price: 25
       stock: 1
@@ -625,7 +625,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_023
       shopId: SHOP_002
-      name: "\u591C\u8DD1\u62A4\u5203"
+      name: "\u591C\u4E4B\u950B\u5203"
       effectId: FX_GIVE_23
       price: 50
       stock: 1
@@ -634,7 +634,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_024
       shopId: SHOP_002
-      name: "\u56DE\u6625\u540A\u5760"
+      name: "\u518D\u751F\u5760\u9970"
       effectId: FX_GIVE_24
       price: 50
       stock: 1
@@ -643,7 +643,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_025
       shopId: SHOP_002
-      name: "\u8089\u57AB\u624B\u5957"
+      name: "\u6B63\u4E49\u4E4B\u624B"
       effectId: FX_GIVE_25
       price: 50
       stock: 1
@@ -652,7 +652,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_026
       shopId: SHOP_002
-      name: "\u51B3\u80DC\u77ED\u5203"
+      name: "\u6B7B\u4EA1\u4E4B\u5203"
       effectId: FX_GIVE_26
       price: 85
       stock: 1
@@ -661,7 +661,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_027
       shopId: SHOP_002
-      name: "\u731B\u517D\u722A\u5957"
+      name: "\u5DE8\u9F99\u4E4B\u722A"
       effectId: FX_GIVE_27
       price: 85
       stock: 1
@@ -670,7 +670,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_028
       shopId: SHOP_002
-      name: "\u961F\u957F\u76FE\u5FBD"
+      name: "\u5723\u76FE\u4F7F\u7684\u8A93\u7EA6"
       effectId: FX_GIVE_28
       price: 85
       stock: 1
@@ -679,7 +679,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_029
       shopId: SHOP_002
-      name: "\u53CC\u51FB\u8282\u62CD\u5668"
+      name: "\u6D77\u514B\u65AF\u8FDE\u51FB\u6838\u5FC3"
       effectId: FX_GIVE_29
       price: 85
       stock: 1
@@ -688,7 +688,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_002_ITEM_030
       shopId: SHOP_002
-      name: "\u9732\u53F0\u795D\u798F"
+      name: "\u661F\u754C\u8D50\u798F"
       effectId: FX_GIVE_30
       price: 85
       stock: 1
@@ -696,8 +696,8 @@ MonoBehaviour:
       weight: 1
       isFixed: 0
   - id: SHOP_003
-    name: "\u5C0F\u8DEF\u8865\u7ED9\u7AD9"
-    description: "\u4F19\u4F34\u4EEC\u6B63\u5728\u957F\u51F3\u65C1\u4F11\u606F\uFF0C\u770B\u770B\u8C01\u613F\u610F\u4E00\u8D77\u51FA\u53D1\u3002"
+    name: "\u91D1\u94F2\u94F2\u8865\u7ED9\u7AD9"
+    description: "\u82F1\u96C4\u4EEC\u6B63\u5728\u51C6\u5907\u4E0B\u4E00\u6B21\u51FA\u5F81\u3002\u5E26\u9F50\u7269\u8D44\uFF0C\u518D\u53BB\u8FCE\u63A5\u68CB\u76D8\u4E0A\u7684\u6311\u6218\u3002"
     background: EventCG/tempest
     offerCount: 9
     refreshCost: 15
@@ -705,7 +705,7 @@ MonoBehaviour:
     goods:
     - id: GOOD_EXP3
       shopId: SHOP_003
-      name: "\u8BAD\u7EC3\u7B14\u8BB0"
+      name: "\u6D77\u514B\u65AF\u7ECF\u9A8C\u5B9D\u5178"
       effectId: FX_EXP40
       price: 20
       stock: 3
@@ -714,7 +714,7 @@ MonoBehaviour:
       isFixed: 1
     - id: GOOD_I3_1
       shopId: SHOP_003
-      name: "\u8F6F\u57AB\u8170\u5E26"
+      name: "\u5DE8\u4EBA\u8170\u5E26"
       effectId: FX_ITEM01
       price: 12
       stock: 3
@@ -723,7 +723,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I3_2
       shopId: SHOP_003
-      name: "\u6C34\u6676\u62A4\u8155"
+      name: "\u6676\u4F53\u62A4\u8155"
       effectId: FX_ITEM02
       price: 25
       stock: 1
@@ -732,7 +732,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I3_3
       shopId: SHOP_003
-      name: "\u7A81\u88AD\u5927\u5251"
+      name: "\u66B4\u98CE\u5927\u5251"
       effectId: FX_ITEM03
       price: 25
       stock: 1
@@ -741,7 +741,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I3_4
       shopId: SHOP_003
-      name: "\u5F39\u529B\u5F13"
+      name: "\u53CD\u66F2\u4E4B\u5F13"
       effectId: FX_ITEM04
       price: 12
       stock: 1
@@ -750,7 +750,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I3_5
       shopId: SHOP_003
-      name: "\u53CC\u62CD\u722A\u5203"
+      name: "\u9B3C\u7D22\u7684\u72C2\u66B4\u4E4B\u5203"
       effectId: FX_ITEM05
       price: 55
       stock: 1
@@ -759,7 +759,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_I3_6
       shopId: SHOP_003
-      name: "\u7F16\u7EC7\u62A4\u7532"
+      name: "\u9501\u5B50\u7532"
       effectId: FX_ITEM06
       price: 25
       stock: 1
@@ -768,7 +768,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H3_1
       shopId: SHOP_003
-      name: "\u8001\u5434"
+      name: "\u4E9A\u7D22"
       effectId: FX_SHOP_H1
       price: 35
       stock: 1
@@ -777,7 +777,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H3_2
       shopId: SHOP_003
-      name: "\u4E8C\u80D6"
+      name: "\u5E03\u9686"
       effectId: FX_SHOP_H2
       price: 35
       stock: 1
@@ -786,7 +786,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H3_5
       shopId: SHOP_003
-      name: "\u5927\u55B5"
+      name: "\u857E\u6B27\u5A1C"
       effectId: FX_SHOP_H5
       price: 60
       stock: 1
@@ -795,7 +795,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H3_6
       shopId: SHOP_003
-      name: "\u54CD\u5C3E\u86C7"
+      name: "\u56FE\u5947"
       effectId: FX_SHOP_H6
       price: 60
       stock: 1
@@ -804,7 +804,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H3_9
       shopId: SHOP_003
-      name: "\u5415\u5E03"
+      name: "\u6613"
       effectId: FX_SHOP_H9
       price: 95
       stock: 1
@@ -813,7 +813,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_H3_10
       shopId: SHOP_003
-      name: "\u5200\u54E5"
+      name: "\u963F\u72F8"
       effectId: FX_SHOP_H10
       price: 95
       stock: 1
@@ -822,7 +822,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_007
       shopId: SHOP_003
-      name: "\u6674\u5149\u62A4\u76D2"
+      name: "\u94A2\u94C1\u70C8\u9633\u4E4B\u5323"
       effectId: FX_ITEM007
       price: 15
       stock: 1
@@ -831,7 +831,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_008
       shopId: SHOP_003
-      name: "\u6025\u6551\u94C3"
+      name: "\u6551\u8D4E"
       effectId: FX_ITEM008
       price: 30
       stock: 1
@@ -840,7 +840,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_009
       shopId: SHOP_003
-      name: "\u9C7C\u5E72\u77ED\u5251"
+      name: "\u996E\u8840\u5251"
       effectId: FX_ITEM009
       price: 30
       stock: 1
@@ -849,7 +849,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_010
       shopId: SHOP_003
-      name: "\u8BAD\u7EC3\u957F\u5251"
+      name: "\u957F\u5251"
       effectId: FX_ITEM010
       price: 15
       stock: 1
@@ -858,7 +858,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_011
       shopId: SHOP_003
-      name: "\u523A\u7403\u80CC\u5FC3"
+      name: "\u68D8\u523A\u80CC\u5FC3"
       effectId: FX_ITEM011
       price: 30
       stock: 1
@@ -867,7 +867,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_012
       shopId: SHOP_003
-      name: "\u53D1\u7403\u70AE"
+      name: "\u75BE\u5C04\u706B\u70AE"
       effectId: FX_ITEM012
       price: 30
       stock: 1
@@ -876,7 +876,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_013
       shopId: SHOP_003
-      name: "\u539A\u7ED2\u62A4\u7532"
+      name: "\u72C2\u5F92\u94E0\u7532"
       effectId: FX_ITEM013
       price: 65
       stock: 1
@@ -885,7 +885,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_014
       shopId: SHOP_003
-      name: "\u732B\u722A\u5229\u5203"
+      name: "\u65E0\u5C3D\u4E4B\u5203"
       effectId: FX_ITEM014
       price: 65
       stock: 1
@@ -894,7 +894,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_015
       shopId: SHOP_003
-      name: "\u5CA9\u677F\u62A4\u7532"
+      name: "\u77F3\u50CF\u9B3C\u77F3\u677F\u7532"
       effectId: FX_ITEM015
       price: 65
       stock: 1
@@ -903,7 +903,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_016
       shopId: SHOP_003
-      name: "\u63D0\u795E\u80CC\u5FC3"
+      name: "\u632F\u594B\u76D4\u7532"
       effectId: FX_ITEM016
       price: 65
       stock: 1
@@ -912,7 +912,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_EXP_I3_017
       shopId: SHOP_003
-      name: "\u732B\u722A\u5F39\u5C04\u5668"
+      name: "\u6D77\u514B\u65AF\u79D1\u6280\u67AA\u5203"
       effectId: FX_ITEM017
       price: 65
       stock: 1
@@ -930,7 +930,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_019
       shopId: SHOP_003
-      name: "\u68EE\u6797\u5FBD\u7AE0"
+      name: "\u81EA\u7136\u4E4B\u529B"
       effectId: FX_GIVE_19
       price: 90
       stock: 1
@@ -939,7 +939,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_020
       shopId: SHOP_003
-      name: "\u78E8\u722A\u77F3"
+      name: "\u66B4\u98CE\u78E8\u783A\u77F3"
       effectId: FX_GIVE_20
       price: 55
       stock: 1
@@ -948,7 +948,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_021
       shopId: SHOP_003
-      name: "\u5706\u76D8\u76FE"
+      name: "\u5B88\u62A4\u8005\u4E4B\u76FE"
       effectId: FX_GIVE_21
       price: 30
       stock: 1
@@ -957,7 +957,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_022
       shopId: SHOP_003
-      name: "\u8F7B\u4FBF\u8DD1\u978B"
+      name: "\u8F7B\u7075\u4E4B\u9774"
       effectId: FX_GIVE_22
       price: 30
       stock: 1
@@ -966,7 +966,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_023
       shopId: SHOP_003
-      name: "\u591C\u8DD1\u62A4\u5203"
+      name: "\u591C\u4E4B\u950B\u5203"
       effectId: FX_GIVE_23
       price: 55
       stock: 1
@@ -975,7 +975,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_024
       shopId: SHOP_003
-      name: "\u56DE\u6625\u540A\u5760"
+      name: "\u518D\u751F\u5760\u9970"
       effectId: FX_GIVE_24
       price: 55
       stock: 1
@@ -984,7 +984,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_025
       shopId: SHOP_003
-      name: "\u8089\u57AB\u624B\u5957"
+      name: "\u6B63\u4E49\u4E4B\u624B"
       effectId: FX_GIVE_25
       price: 55
       stock: 1
@@ -993,7 +993,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_026
       shopId: SHOP_003
-      name: "\u51B3\u80DC\u77ED\u5203"
+      name: "\u6B7B\u4EA1\u4E4B\u5203"
       effectId: FX_GIVE_26
       price: 90
       stock: 1
@@ -1002,7 +1002,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_027
       shopId: SHOP_003
-      name: "\u731B\u517D\u722A\u5957"
+      name: "\u5DE8\u9F99\u4E4B\u722A"
       effectId: FX_GIVE_27
       price: 90
       stock: 1
@@ -1011,7 +1011,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_028
       shopId: SHOP_003
-      name: "\u961F\u957F\u76FE\u5FBD"
+      name: "\u5723\u76FE\u4F7F\u7684\u8A93\u7EA6"
       effectId: FX_GIVE_28
       price: 90
       stock: 1
@@ -1020,7 +1020,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_029
       shopId: SHOP_003
-      name: "\u53CC\u51FB\u8282\u62CD\u5668"
+      name: "\u6D77\u514B\u65AF\u8FDE\u51FB\u6838\u5FC3"
       effectId: FX_GIVE_29
       price: 90
       stock: 1
@@ -1029,7 +1029,7 @@ MonoBehaviour:
       isFixed: 0
     - id: GOOD_SHOP_003_ITEM_030
       shopId: SHOP_003
-      name: "\u9732\u53F0\u795D\u798F"
+      name: "\u661F\u754C\u8D50\u798F"
       effectId: FX_GIVE_30
       price: 90
       stock: 1

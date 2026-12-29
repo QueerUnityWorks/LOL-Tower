@@ -16,36 +16,20 @@ function Draw-Polygon($Graphics, [string]$Color, [float[]]$Coordinates) {
 }
 
 function Draw-Emblem($Graphics) {
-    $ink = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#241C29'))
-    $gold = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#F4AB46'))
-    $light = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#FFEBAC'))
-    $teal = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('#116155'))
-    try {
-        Draw-Polygon $Graphics '#241C29' @(213,434,242,175,445,300,580,300,782,175,811,434,726,585,297,585)
-        Draw-Polygon $Graphics '#F4AB46' @(234,426,260,213,443,326,582,326,764,213,790,426,699,566,336,566)
-        Draw-Polygon $Graphics '#E57151' @(277,393,289,266,413,353,610,353,735,266,747,393,642,492,371,492)
-        $Graphics.FillEllipse($ink, 189, 214, 646, 646)
-        $Graphics.FillEllipse($gold, 211, 236, 602, 596)
-        $Graphics.FillEllipse($light, 219, 241, 586, 558)
-        $Graphics.FillEllipse($ink, 254, 273, 516, 510)
-        $Graphics.FillEllipse($teal, 270, 289, 484, 478)
-        foreach ($toe in @(@(365,469), @(458,397), @(566,397), @(659,469))) {
-            $Graphics.FillEllipse($gold, ($toe[0]-45), ($toe[1]-51), 90, 120)
-            $Graphics.FillEllipse($light, ($toe[0]-45), ($toe[1]-55), 90, 105)
-        }
-        $pads = @(@(512,564), @(449,618), @(575,618))
-        foreach ($pad in $pads) {
-            $Graphics.FillEllipse($gold, ($pad[0]-86), ($pad[1]-68), 172, 166)
-        }
-        foreach ($pad in $pads) {
-            $Graphics.FillEllipse($light, ($pad[0]-86), ($pad[1]-81), 172, 155)
-        }
-    } finally {
-        $ink.Dispose()
-        $gold.Dispose()
-        $light.Dispose()
-        $teal.Dispose()
-    }
+    Draw-Polygon $Graphics '#09182A' @(316,356,708,356,708,492,663,526,683,720,730,754,730,808,294,808,294,754,341,720,361,526,316,492)
+    Draw-Polygon $Graphics '#E9B85D' @(336,370,410,370,410,423,474,423,474,370,550,370,550,423,614,423,614,370,688,370,688,479,638,515,658,731,708,765,708,786,316,786,316,765,366,731,386,515,336,479)
+    Draw-Polygon $Graphics '#FFE4A0' @(336,370,410,370,410,423,474,423,474,370,512,370,512,731,366,731,386,515,336,479)
+    Draw-Polygon $Graphics '#B47A36' @(614,423,614,370,688,370,688,479,638,515,658,731,606,731,589,503,614,479)
+    Draw-Polygon $Graphics '#FFF0BA' @(336,465,688,465,668,485,356,485)
+    Draw-Polygon $Graphics '#153448' @(454,731,454,593,476,563,512,548,548,563,570,593,570,731)
+    Draw-Polygon $Graphics '#52E5D1' @(491,699,491,604,512,584,533,604,533,699)
+    Draw-Polygon $Graphics '#FFF0BA' @(366,731,658,731,685,750,339,750)
+    Draw-Polygon $Graphics '#A97131' @(316,774,708,774,708,792,316,792)
+    Draw-Polygon $Graphics '#C8984F' @(512,190,600,284,512,378,424,284)
+    Draw-Polygon $Graphics '#B6FFF1' @(512,210,578,284,512,353,446,284)
+    Draw-Polygon $Graphics '#3AD5C4' @(512,210,578,284,512,353,525,285)
+    Draw-Polygon $Graphics '#148D9C' @(446,284,512,353,525,285)
+    Draw-Polygon $Graphics '#FFFFFF' @(512,225,518,268,548,284,516,290,512,325,504,291,473,284,504,277)
 }
 
 foreach ($variant in @('RuneExpeditionIcon', 'RuneExpeditionBackground', 'RuneExpeditionForeground')) {
@@ -55,15 +39,15 @@ foreach ($variant in @('RuneExpeditionIcon', 'RuneExpeditionBackground', 'RuneEx
     $graphics.ScaleTransform(2, 2)
     $graphics.Clear([System.Drawing.Color]::Transparent)
     if ($variant -ne 'RuneExpeditionForeground') {
-        $gradient = [System.Drawing.Drawing2D.LinearGradientBrush]::new([System.Drawing.Point]::new(0, 0), [System.Drawing.Point]::new(1024, 1024), [System.Drawing.ColorTranslator]::FromHtml('#166658'), [System.Drawing.ColorTranslator]::FromHtml('#08222A'))
+        $gradient = [System.Drawing.Drawing2D.LinearGradientBrush]::new([System.Drawing.Point]::new(0, 0), [System.Drawing.Point]::new(1024, 1024), [System.Drawing.ColorTranslator]::FromHtml('#214559'), [System.Drawing.ColorTranslator]::FromHtml('#080F20'))
         $graphics.FillRectangle($gradient, 0, 0, 1024, 1024)
         $gradient.Dispose()
     }
     if ($variant -eq 'RuneExpeditionIcon') {
-        $pen = [System.Drawing.Pen]::new([System.Drawing.ColorTranslator]::FromHtml('#F6BD57'), 9)
+        $pen = [System.Drawing.Pen]::new([System.Drawing.ColorTranslator]::FromHtml('#8A744C'), 9)
         $graphics.DrawEllipse($pen, 106, 106, 812, 812)
         $pen.Dispose()
-        $pen = [System.Drawing.Pen]::new([System.Drawing.ColorTranslator]::FromHtml('#67977D'), 3)
+        $pen = [System.Drawing.Pen]::new([System.Drawing.ColorTranslator]::FromHtml('#3A6872'), 3)
         $graphics.DrawEllipse($pen, 124, 124, 776, 776)
         $pen.Dispose()
         foreach ($center in @(@(166,512), @(858,512))) {
@@ -73,16 +57,13 @@ foreach ($variant in @('RuneExpeditionIcon', 'RuneExpeditionBackground', 'RuneEx
     }
     if ($variant -eq 'RuneExpeditionForeground') {
         $graphics.TranslateTransform(512, 512)
-        $graphics.ScaleTransform(0.84, 0.84)
+        $graphics.ScaleTransform(0.7, 0.7)
         $graphics.TranslateTransform(-512, -512)
         Draw-Emblem $graphics
     }
     $graphics.Dispose()
     $finalBitmap = [System.Drawing.Bitmap]::new(1024, 1024)
     $resizeGraphics = [System.Drawing.Graphics]::FromImage($finalBitmap)
-    if ($variant -ne 'RuneExpeditionForeground') {
-        $resizeGraphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#0B3636'))
-    }
     $resizeGraphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
     $resizeGraphics.DrawImage($bitmap, 0, 0, 1024, 1024)
     $finalBitmap.Save((Join-Path $iconDirectory "$variant.png"), [System.Drawing.Imaging.ImageFormat]::Png)

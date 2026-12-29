@@ -13,10 +13,6 @@ namespace ElementalTactics
         public void Build(int node, ShopRecord shop)
         {
             nodeId = node;
-            var backdrop = ResourceArtwork.Create(transform, "Shop Artwork", shop.background,
-                new Vector2(0, 699), new Vector2(900, 202), true);
-            backdrop.color = new Color(1f, 1f, 1f, .24f);
-            backdrop.transform.SetSiblingIndex(transform.Find("Header").GetSiblingIndex() + 1);
             var description = JourneyPresentation.Label("Shop Description", transform, shop.description, new Vector2(0, 553), new Vector2(798, 56), 21, MapPresentation.Muted);
             InventoryPresentation.FitLine(description, 18);
             wallet = JourneyPresentation.Label("Shop Wallet", transform, "", new Vector2(-115, 491), new Vector2(568, 42), 27, MapPresentation.Gold, true);

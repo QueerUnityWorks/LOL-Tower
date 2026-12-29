@@ -7,11 +7,11 @@ namespace ElementalTactics
     // The approved 1080 x 1920 composition uses the existing 900 x 1600 safe-area canvas.
     public static class MapPresentation
     {
-        public static readonly Color Navy = PrototypeUI.Hex("0B292C");
+        public static readonly Color Navy = PrototypeUI.Hex("0C1B2B");
         public static readonly Color Ivory = PrototypeUI.Hex("F8EED8");
-        public static readonly Color Gold = PrototypeUI.Hex("F3C574");
+        public static readonly Color Gold = PrototypeUI.Hex("DCC18B");
         public static readonly Color Cyan = PrototypeUI.Hex("76E5F1");
-        public static readonly Color Muted = PrototypeUI.Hex("A9C9C5");
+        public static readonly Color Muted = PrototypeUI.Hex("92ABBA");
         public static readonly Color Dim = PrototypeUI.Hex("6F8994");
         private static readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         public static Vector2 Point(float x, float y) => new Vector2((x - 540) / 1.2f, (960 - y) / 1.2f);
@@ -69,20 +69,16 @@ namespace ElementalTactics
             if (button.transform.Find("Map Navigation Icon") == null)
                 Art("Map Navigation Icon", button.transform, icon, new Vector2(caption.Length > 2 ? -76 : -55, 0), new Vector2(42, 42), Gold);
         }
-        public static string BackgroundPath(int floor)
-            => floor == 2 ? "PetShop" : "MapUI/Courtyard";
-
         public static void BuildHeader(RectTransform root, FloorRecord floor)
         {
             var backdrop = root.GetComponentInParent<Canvas>().transform.Find("Backdrop");
             if (backdrop != null) backdrop.GetComponent<Image>().color = PrototypeUI.Hex("081522");
-            var park = ResourceArtwork.Create(root, "Map Forest Background", BackgroundPath(floor.floor), Vector2.zero, new Vector2(900, 1600), true);
-            park.color = new Color(.74f, .84f, .8f, .37f);
+            ResourceArtwork.Create(root, "Map Forest Background", "MapUI/Background", Vector2.zero, new Vector2(900, 1600));
             PrototypeUI.Panel("Map Header", root, Point(540, 132), Size(1080, 264), Navy);
             Rule("Header Rule", root, 540, 263, 982, 2, PrototypeUI.Hex("75694E"));
             Rule("Top Accent", root, 52, 93, 4, 90, Gold);
-            Label("Section", root, "基米尖塔  /  猫咪小队", 326, 54, 500, 32, 23, Gold);
-            Label("Title", root, TutorialRun.Active ? "前院集合 · 新手试炼" : floor.name, 420, 109, 690, 67, 49, Ivory, TextAnchor.MiddleLeft, true);
+            Label("Section", root, "金铲铲之战  /  符文远征", 326, 54, 500, 32, 23, Gold);
+            Label("Title", root, TutorialRun.Active ? "林间启程 · 新手试炼" : floor.name, 420, 109, 690, 67, 49, Ivory, TextAnchor.MiddleLeft, true);
             Panel("Floor Badge", root, 905, 80, 247, 73, PrototypeUI.Hex("142A3A"), PrototypeUI.Hex("4A5C62"));
             Label("Floor Label", root, TutorialRun.Active ? "新手教程" : "第 " + floor.floor + " / " + (EndingRun.ExtraFloorUnlocked(4) ? 4 : 3) + " 层", 905, 80, 230, 50, 30, Ivory, TextAnchor.MiddleCenter, true);
             Label("Map Difficulty", root, TutorialRun.Active ? "练习关卡" : "难度 " + AdventureRun.Difficulty, 917, 149, 220, 32, 22, Muted, TextAnchor.MiddleRight);

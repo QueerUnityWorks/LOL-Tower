@@ -719,8 +719,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 90}
-  m_SizeDelta: {x: 900, y: 1420}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 900, y: 1600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &153860392
 MonoBehaviour:
@@ -731,26 +731,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 153860390}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb4e373ea84e9be4ba8f3e01f921ed6e, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.13725491, g: 0.22352941, b: 0.3372549, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 7fdcb709eebef8246a040b7f84b3f33b, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  imagePath: MapUI/Park
-  cropToFill: 0
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &153860393
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2468,7 +2469,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u57FA\u7C73\u5C16\u5854"
+  m_Text: "\u91D1\u94F2\u94F2\u4E4B\u6218"
 --- !u!222 &949825094
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3137,7 +3138,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u5F00\u59CB\u5BF9\u6218"
+  m_Text: "\u5F00\u59CB\u5192\u9669"
 --- !u!222 &1161253298
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4863,7 +4864,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u548C\u4F19\u4F34\u4E00\u8D77\u901B\u901B\u5C0F\u5CF0\u56ED\u533A"
+  m_Text: "\u827E\u6B27\u5C3C\u4E9A\u6797\u5730\u7684\u5192\u9669\uFF0C\u4ECE\u8FD9\u91CC\u542F\u7A0B"
 --- !u!222 &1786688944
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5309,7 +5310,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u9886 \u961F \u00B7 \u8001 \u5434"
+  m_Text: "\u5F08 \u58EB \xB7 \u4E9A \u7D22"
 --- !u!222 &1995930674
 CanvasRenderer:
   m_ObjectHideFlags: 0

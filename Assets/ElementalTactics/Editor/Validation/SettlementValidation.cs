@@ -172,7 +172,7 @@ namespace ElementalTactics.Editor
             Require(!SettlementRun.Pending, "返回主城后不应重复弹出结算。");
             AdventureRun.SelectDifficulty(4);
             AdventureRun.StartNew();
-            Require(AdventureRun.Active && AdventureRun.Difficulty == 4 && SettlementRun.Current == null && InventoryState.Items.Count == 0, "再来一局没有重置冒险。");
+            Require(AdventureRun.Active && AdventureRun.Difficulty == 4 && SettlementRun.Current == null && InventoryState.Items.Count == 0, "再来一局没有重置远征。");
         }
 
         private static void CheckOldSave()

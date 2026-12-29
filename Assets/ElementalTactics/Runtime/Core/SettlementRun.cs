@@ -23,7 +23,7 @@ namespace ElementalTactics
         public string Grade => TotalScore >= 10000 ? "S" : TotalScore >= 7500 ? "A" : TotalScore >= 5000 ? "B" : TotalScore >= 2500 ? "C" : "D";
         public string GradeName => TotalScore >= 10000 ? "卓越" : TotalScore >= 7500 ? "优秀" : TotalScore >= 5000 ? "良好" : TotalScore >= 2500 ? "成长" : "启程";
         public EndingRecord Ending => victory ? GameContent.Endings.Get(endingId) : null;
-        public string Title => victory ? Ending.name : "对战失利";
+        public string Title => victory ? Ending.name : "远征失败";
         public long ItemCount => items.Sum(item => (long)item.quantity);
         public string Duration => elapsedSeconds >= 3600 ? TimeSpan.FromSeconds(elapsedSeconds).ToString(@"hh\:mm\:ss") : TimeSpan.FromSeconds(elapsedSeconds).ToString(@"mm\:ss");
 
@@ -56,7 +56,7 @@ namespace ElementalTactics
                 || cleared < 0 || cleared > 300 || battles < 0 || battles > cleared || elapsedSeconds < 0 || elapsedSeconds > 86399
                 || characters == null || characters.Length != 6 || items == null || items.Any(item => item == null || item.quantity <= 0)
                 || items.Select(item => item.id).Distinct().Count() != items.Length)
-                throw new InvalidOperationException("冒险结算存档内容无效");
+                throw new InvalidOperationException("远征结算存档内容无效");
             if (victory) GameContent.Endings.Get(endingId);
             foreach (string id in characters.Where(id => !string.IsNullOrEmpty(id))) GameContent.Characters.Get(id);
             foreach (var item in items) GameContent.Items.Get(item.id);

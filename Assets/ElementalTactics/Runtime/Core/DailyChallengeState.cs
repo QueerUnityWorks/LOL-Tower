@@ -40,11 +40,11 @@ namespace ElementalTactics
             new DailyTaskDefinition { Id = "PARTY_4", Kind = DailyTaskKind.OwnedPartyLimit, Target = 4,
                 Title = "全程持有伙伴不超过4人并通关", Description = "出战、候补均计入，重复伙伴分别计数；超过4人后，本局任务失败。" },
             new DailyTaskDefinition { Id = "YASUO_11", Kind = DailyTaskKind.HeroDeployments, Target = 11, CharacterId = "HERO_001",
-                Title = "老吴上阵至少11场不同战斗并通关", Description = "实际开战时计数；同节点重试、多名老吴同场都只计1次。" },
+                Title = "亚索上阵至少11场不同战斗并通关", Description = "实际开战时计数；同节点重试、多名亚索同场都只计1次。" },
             new DailyTaskDefinition { Id = "BATTLES_12", Kind = DailyTaskKind.BattleWins, Target = 12,
                 Title = "赢得至少12场战斗并通关", Description = "击败敌人并确认领取战利品后计数，每个战斗节点只计1次。" },
             new DailyTaskDefinition { Id = "LIVES_2", Kind = DailyTaskKind.RemainingLives, Target = 2,
-                Title = "剩余至少2点冒险生命时通关", Description = "每次战败扣除1点冒险生命。剩余生命少于2点后，本局此任务失败。" }
+                Title = "剩余至少2点远征生命时通关", Description = "每次战败扣除1点远征生命。剩余生命少于2点后，本局此任务失败。" }
         };
         private static readonly List<DailyChallengeRecord> records = new List<DailyChallengeRecord>();
         public static event Action Changed;
@@ -226,7 +226,7 @@ namespace ElementalTactics
                 throw new InvalidOperationException("每日挑战地图或任务数据不匹配");
             var suspended = JsonUtility.FromJson<AdventureSave>(state.suspendedProfile);
             if (suspended == null || suspended.hasDailyChallenge || suspended.tutorial != null && suspended.tutorial.active)
-                throw new InvalidOperationException("每日挑战暂存冒险无效");
+                throw new InvalidOperationException("每日挑战暂存远征无效");
             AdventureRun.Validate(suspended);
         }
     }

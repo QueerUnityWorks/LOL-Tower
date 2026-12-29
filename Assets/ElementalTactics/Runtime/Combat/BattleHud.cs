@@ -33,14 +33,11 @@ namespace ElementalTactics
             }
             PrototypeUI.Panel("Battle Footer Panel",parent,new Vector2(0,-717),new Vector2(900,166),BattlePresentation.Navy);
             PrototypeUI.Panel("Battle Footer Rule",parent,new Vector2(0,-634),new Vector2(842,1),BattlePresentation.Gold);
-            logText=Label("Combat Log",parent,"等待战斗开始",new Vector2(0,-662),new Vector2(818,56),20);
-            logText.resizeTextForBestFit=true;
-            logText.resizeTextMinSize=16;
-            logText.resizeTextMaxSize=20;
+            logText=Label("Combat Log",parent,"等待战斗开始",new Vector2(0,-662),new Vector2(818,48),16);
             logText.resizeTextForBestFit=true;logText.resizeTextMinSize=12;logText.resizeTextMaxSize=16;
-            statusButton=Button("Automatic Battle Status",parent,"自动战斗 · 战报",new Vector2(-130,-731),new Vector2(570,78),true);
+            statusButton=Button("Automatic Battle Status",parent,"自动战斗 · 战报",new Vector2(0,-731),new Vector2(440,62),true);
             statusButton.onClick.AddListener(ShowLog);
-            pauseButton=Button("Pause Battle",parent,"暂停",new Vector2(295,-731),new Vector2(240,78));
+            pauseButton=Button("Pause Battle",parent,"暂停",new Vector2(332,-731),new Vector2(170,62));
             pauseButton.onClick.AddListener(battle.PauseBattle);
             var overlay=PrototypeUI.Panel("Pause Overlay",parent,Vector2.zero,new Vector2(900,1600),new Color(.02f,.05f,.09f,.9f));
             overlay.raycastTarget=true;pauseOverlay=overlay.gameObject;

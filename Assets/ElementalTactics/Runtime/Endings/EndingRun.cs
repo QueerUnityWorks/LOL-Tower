@@ -64,8 +64,8 @@ namespace ElementalTactics
                 if (Completed != null) return "结局 · " + Completed.name;
                 var quest = GameContent.Endings.rows.FirstOrDefault(ending => ending.requiredWins > 0 && Quantity(ending.requiredItemId) > 0);
                 if (quest != null) return Eligible(quest) ? (MapRun.CurrentFloor >= quest.extraFloor
-                    ? "猫舍露台 · 挑战圆头耄耋" : "第四层已解锁 · 击败第三层守关后前往")
-                    : GameContent.Items.Get(quest.fragmentItemId).name + " " + Quantity(quest.fragmentItemId) + " / " + quest.requiredWins + " · 持邀请函在不同节点获胜收集";
+                    ? "深入星界封印 · 挑战失控奥瑞利安·索尔" : "第四层已解锁 · 击败第三层守关后前往")
+                    : GameContent.Items.Get(quest.fragmentItemId).name + " " + Quantity(quest.fragmentItemId) + " / " + quest.requiredWins + " · 持契约战胜敌人收集";
                 var active = Active;
                 return active.priority > 0 ? "命运分支 · " + active.name : "旅途中的抉择，可能改变最终的敌人";
             }

@@ -192,7 +192,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u57FA\u7C73\u5C16\u5854\u3000\uFF0F\u3000\u732B\u54AA\u5C0F\u961F"
+  m_Text: "\u91d1\u94f2\u94f2\u4e4b\u6218\u3000\uff0f\u3000\u7b26\u6587\u8fdc\u5f81\u5f55"
 --- !u!222 &41630053
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -489,7 +489,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6218\u5C40\u3000\u00B7\u3000\u7B2C\u4E00\u7AD9"
+  m_Text: "\u8FDC\u5F81\u3000\xB7\u3000\u7B2C\u4E00\u7AE0"
 --- !u!222 &830515293
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -568,7 +568,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6CBF\u8FDE\u7EBF\u63A2\u7D22\u56ED\u533A\uFF0C\u70B9\u51FB\u8282\u70B9\u67E5\u770B\u6218\u5C40\u3002"
+  m_Text: "\u6CBF\u8FDE\u7EBF\u63A2\u7D22\u68EE\u6797\uFF0C\u70B9\u51FB\u8282\u70B9\u67E5\u770B\u8FDC\u5F81\u60C5\u62A5\u3002"
 --- !u!222 &983603176
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1045,7 +1045,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u732B\u820D\u524D\u9662"
+  m_Text: "\u827e\u6b27\u5c3c\u4e9a\u6797\u5730"
 --- !u!222 &1785412703
 CanvasRenderer:
   m_ObjectHideFlags: 0

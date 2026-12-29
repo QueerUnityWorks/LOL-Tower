@@ -9,7 +9,7 @@ namespace ElementalTactics
     {
         public static RectTransform Build(RectTransform parent, Action close, Action history)
         {
-            var root = JourneyPresentation.Shell(parent, "Achievements Overlay", "冒险成就", "冒险档案", "每一段旅途，都值得铭记", close);
+            var root = JourneyPresentation.Shell(parent, "Achievements Overlay", "远征成就", "远征档案", "每一段旅途，都值得铭记", close);
             var records = AdventureRun.History;
             int[] totals = { records.Count + (AdventureRun.Active ? 1 : 0), records.Sum(r => r.battles),
                 records.Select(r => r.heroes).DefaultIfEmpty(0).Max(), records.Select(r => r.items).DefaultIfEmpty(0).Max() };
@@ -27,7 +27,7 @@ namespace ElementalTactics
             JourneyPresentation.Label("Count", summary.transform, completed + " / 4", new Vector2(-84, -9), new Vector2(340, 70), 43, MapPresentation.Gold, true);
             JourneyPresentation.Label("Completion", summary.transform, (completed * 25) + "%", new Vector2(283, 22), new Vector2(170, 64), 35, MapPresentation.Cyan, true, TextAnchor.MiddleRight);
             JourneyPresentation.Progress(summary.transform, "Total Progress", new Vector2(0, -72), 736, completed / 4f, MapPresentation.Gold);
-            JourneyPresentation.Label("List Heading", root, "冒险足迹", new Vector2(0, 307), new Vector2(798, 42), 25, MapPresentation.Gold, true);
+            JourneyPresentation.Label("List Heading", root, "远征足迹", new Vector2(0, 307), new Vector2(798, 42), 25, MapPresentation.Gold, true);
             string[] titles = { "初次启程", "棋盘的守望者", "伙伴集结", "宝物收藏家" };
             string[] descriptions = { "开启第一次冒险", "赢得 10 场战斗", "单局结识 6 位不同伙伴", "单局收集 10 种不同道具" };
             string[] icons = { "home", "battle", "role", "bag" };
@@ -45,16 +45,16 @@ namespace ElementalTactics
                 JourneyPresentation.Progress(row.transform, "Achievement Progress", new Vector2(-22, -53), 486, (float)totals[i] / goals[i], done ? MapPresentation.Gold : MapPresentation.Cyan);
             }
             JourneyPresentation.Button("Adventure History", root, "查看冒险记录  ›", new Vector2(0, -615), new Vector2(810, 80), history, true);
-            JourneyPresentation.Label("Achievement Footer", root, "依据最近 50 次冒险与当前冒险统计", new Vector2(0, -699), new Vector2(810, 42), 19, MapPresentation.Muted, false, TextAnchor.MiddleCenter);
+            JourneyPresentation.Label("Achievement Footer", root, "依据最近 50 次远征与当前冒险统计", new Vector2(0, -699), new Vector2(810, 42), 19, MapPresentation.Muted, false, TextAnchor.MiddleCenter);
             return root;
         }
 
         public static RectTransform History(RectTransform parent, Action close, Action back)
         {
-            var root = JourneyPresentation.Shell(parent, "History Overlay", "冒险记录", "冒险档案", "最近 50 次冒险 · 含通关、失败与放弃记录", close);
+            var root = JourneyPresentation.Shell(parent, "History Overlay", "冒险记录", "远征档案", "最近 50 次远征 · 含通关、失败与放弃记录", close);
             var scroll = InventoryPresentation.Scroll("History", root, new Vector2(0, -8), new Vector2(810, 1140), 766);
             float top = 16; int index = 0;
-            if (AdventureRun.Active) AddHistoryRow(scroll.content, index++, ref top, "进行中", AdventureRun.StartedAt, AdventureRun.Difficulty, MapRun.CurrentFloor, MapRun.ClearedCount, "可返回主城继续对战");
+            if (AdventureRun.Active) AddHistoryRow(scroll.content, index++, ref top, "进行中", AdventureRun.StartedAt, AdventureRun.Difficulty, MapRun.CurrentFloor, MapRun.ClearedCount, "可返回主城继续冒险");
             foreach (var record in AdventureRun.History) AddHistoryRow(scroll.content, index++, ref top, record.outcome, record.endedAt, record.difficulty, record.floor, record.cleared, record.ending);
             if (index == 0)
             {

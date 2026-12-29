@@ -44,7 +44,7 @@ namespace ElementalTactics
             overlay.raycastTarget = true;
             PrototypeUI.Panel("Header", overlay.transform, new Vector2(0, 699), new Vector2(900, 202), MapPresentation.Navy);
             PrototypeUI.Panel("Header Accent", overlay.transform, new Vector2(-405, 710), new Vector2(3, 78), MapPresentation.Gold);
-            Label("Section", overlay.transform, "基米尖塔 / " + section, new Vector2(-70, 751), new Vector2(610, 30), 18, MapPresentation.Gold);
+            Label("Section", overlay.transform, "金铲铲之战 / " + section, new Vector2(-70, 751), new Vector2(610, 30), 18, MapPresentation.Gold);
             var heading = Label("Title", overlay.transform, title, new Vector2(-70, 702), new Vector2(610, 62), 40, null, true);
             InventoryPresentation.FitLine(heading, 27);
             var sub = Label("Subtitle", overlay.transform, subtitle, new Vector2(-10, 642), new Vector2(790, 38), 20, MapPresentation.Muted);
@@ -60,7 +60,7 @@ namespace ElementalTactics
         {
             if (effect.type == EffectKind.GiveCharacter) return GameContent.Characters.Get(effect.targetId).name;
             if (effect.type == EffectKind.GiveItem) return GameContent.Items.Get(effect.targetId).name;
-            return effect.type == EffectKind.AddExperience ? "训练笔记" : RunState.Describe(effect);
+            return effect.type == EffectKind.AddExperience ? "海克斯经验宝典" : RunState.Describe(effect);
         }
 
         public static string EffectKindLabel(EffectRecord effect) => effect.type == EffectKind.GiveCharacter ? "角色"

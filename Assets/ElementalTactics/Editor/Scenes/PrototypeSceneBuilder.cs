@@ -102,18 +102,21 @@ namespace ElementalTactics.Editor
             Color ivory = PrototypeUI.Hex("F2EDDA");
             Color gold = PrototypeUI.Hex("C7A665");
             Color mist = PrototypeUI.Hex("C4D4E6");
-            PrototypeUI.Label("Start Eyebrow", root, "猫 咪 集 合", new Vector2(0, 692), new Vector2(400, 35), 19, gold);
+            PrototypeUI.Label("Start Eyebrow", root, "弈 士 集 结", new Vector2(0, 692), new Vector2(400, 35), 19, gold);
             PrototypeUI.Panel("Start Eyebrow Left", root, new Vector2(-168, 692), new Vector2(55, 1), gold);
             PrototypeUI.Panel("Start Eyebrow Right", root, new Vector2(168, 692), new Vector2(55, 1), gold);
-            var heading = PrototypeUI.Label("Start Title", root, "基米尖塔", new Vector2(0, 607), new Vector2(760, 128), 76, PrototypeUI.Hex("F5D58B"));
+            var heading = PrototypeUI.Label("Start Title", root, "金铲铲之战", new Vector2(0, 607), new Vector2(760, 128), 76, PrototypeUI.Hex("F5D58B"));
             heading.gameObject.AddComponent<Shadow>().effectColor = new Color(1, 0.98f, 0.8f, 0.8f);
             heading.GetComponent<Shadow>().effectDistance = new Vector2(0, -4);
-            PrototypeUI.Label("Start Subtitle", root, "猫 咪 哈 气 对 战", new Vector2(0, 524), new Vector2(510, 52), 29, gold);
+            PrototypeUI.Label("Start Subtitle", root, "符 文 远 征 录", new Vector2(0, 524), new Vector2(510, 52), 29, gold);
             PrototypeUI.Panel("Start Title Rule", root, new Vector2(0, 471), new Vector2(122, 1), new Color(gold.r, gold.g, gold.b, 0.6f));
+            var hero = PrototypeUI.Rect("Start Rimuru", root, new Vector2(0, -80), new Vector2(560, 440)).gameObject.AddComponent<StartScreenArt>();
+            hero.layer = StartScreenArt.Layer.Spatula;
+            hero.raycastTarget = false;
             var motes = PrototypeUI.Rect("Start Magic Motes", root, Vector2.zero, new Vector2(900, 1600)).gameObject.AddComponent<StartScreenArt>();
             motes.layer = StartScreenArt.Layer.Motes;
             motes.raycastTarget = false;
-            PrototypeUI.Label("Start Invitation", root, "耳朵一压，尾巴一蓬，哈！", new Vector2(0, -429), new Vector2(730, 44), 22, Color.white);
+            PrototypeUI.Label("Start Invitation", root, "召集英雄，让策略点亮棋盘。", new Vector2(0, -399), new Vector2(730, 44), 22, mist);
             var navigation = new GameObject("Scene Navigation").AddComponent<SceneNavigation>();
             var buttonArt = PrototypeUI.Rect("Start Game", root, new Vector2(0, -535), new Vector2(620, 108)).gameObject.AddComponent<StartScreenArt>();
             buttonArt.layer = StartScreenArt.Layer.Button;
@@ -126,8 +129,8 @@ namespace ElementalTactics.Editor
             colors.fadeDuration = 0.12f;
             start.colors = colors;
             PrototypeUI.Label("Label", start.transform, "开始游戏", new Vector2(0, 4), new Vector2(480, 68), 34, ivory);
-            PrototypeUI.Label("Start Journey Note", root, "从宠物店出发，去小峰园区找伙伴", new Vector2(0, -635), new Vector2(640, 36), 18, mist);
-            PrototypeUI.Label("Start Footer", root, "基米尖塔 · 猫咪小队", new Vector2(0, -737), new Vector2(740, 30), 14, PrototypeUI.Hex("90A5BF"));
+            PrototypeUI.Label("Start Journey Note", root, "新的远征，从艾欧尼亚启程", new Vector2(0, -635), new Vector2(640, 36), 18, mist);
+            PrototypeUI.Label("Start Footer", root, "金铲铲之战 · 符文远征", new Vector2(0, -737), new Vector2(740, 30), 14, PrototypeUI.Hex("90A5BF"));
             UnityEventTools.AddPersistentListener(start.onClick, navigation.OpenMain);
             Save("StartScene");
         }
@@ -136,7 +139,7 @@ namespace ElementalTactics.Editor
         {
             var root = NewScene("MapScene");
             var navigation = new GameObject("Scene Navigation").AddComponent<SceneNavigation>();
-            PrototypeUI.Frame(root, "战局　·　第一站", "猫舍前院", "沿连线探索园区，点击节点查看战局。");
+            PrototypeUI.Frame(root, "远征　·　第一章", "艾欧尼亚林地", "沿连线探索森林，点击节点查看远征情报。");
             Save("MapScene");
         }
 
@@ -150,8 +153,8 @@ namespace ElementalTactics.Editor
             battle.playerCards = new CardView[6];
             battle.enemyCards = new CardView[6];
             var preparationRoot = PrototypeUI.Rect("Preparation Interface", root, Vector2.zero, Vector2.zero);
-            PrototypeUI.Label("Section", preparationRoot, "基米尖塔　·　战前准备室", new Vector2(-130, 754), new Vector2(530, 38), 21, PrototypeUI.Vermilion, TextAnchor.MiddleLeft);
-            PrototypeUI.Label("Title", preparationRoot, "编成出战小队", new Vector2(-143, 710), new Vector2(500, 52), 37, PrototypeUI.Indigo, TextAnchor.MiddleLeft);
+            PrototypeUI.Label("Section", preparationRoot, "金铲铲之战　·　远征作战室", new Vector2(-130, 754), new Vector2(530, 38), 21, PrototypeUI.Vermilion, TextAnchor.MiddleLeft);
+            PrototypeUI.Label("Title", preparationRoot, "编成远征小队", new Vector2(-143, 710), new Vector2(500, 52), 37, PrototypeUI.Indigo, TextAnchor.MiddleLeft);
             battle.phaseLabel = PrototypeUI.Label("Phase", preparationRoot, "战前布阵", new Vector2(265, 714), new Vector2(220, 40), 20, PrototypeUI.Gold, TextAnchor.MiddleRight);
             PrototypeUI.Label("Element Legend", preparationRoot, "火克草　·　草克水　·　水克火　／　克制伤害＋25%", new Vector2(-86, 658), new Vector2(605, 37), 19, PrototypeUI.Muted);
             battle.enemyButton = PrototypeUI.Button("Enemy Intelligence", preparationRoot, "敌方情报", new Vector2(332, 658), new Vector2(174, 48), false);
@@ -290,8 +293,8 @@ namespace ElementalTactics.Editor
             overlay.raycastTarget = true;
             formation.enemyOverlay = overlay.gameObject;
             PrototypeUI.PaperPanel("Scout Report", overlay.transform, new Vector2(0, 0), new Vector2(830, 1060));
-            PrototypeUI.Label("Scout Eyebrow", overlay.transform, "小院观察站　·　敌方解析", new Vector2(0, 469), new Vector2(690, 38), 20, PrototypeUI.Vermilion);
-            PrototypeUI.Label("Scout Heading", overlay.transform, "前院对手", new Vector2(0, 422), new Vector2(700, 51), 32, PrototypeUI.Indigo);
+            PrototypeUI.Label("Scout Eyebrow", overlay.transform, "海克斯终端　·　敌方解析", new Vector2(0, 469), new Vector2(690, 38), 20, PrototypeUI.Vermilion);
+            PrototypeUI.Label("Scout Heading", overlay.transform, "艾欧尼亚林地的威胁", new Vector2(0, 422), new Vector2(700, 51), 32, PrototypeUI.Indigo);
             PrototypeUI.Label("Scout Rear", overlay.transform, "后排", new Vector2(-375, 160), new Vector2(62, 26), 14, PrototypeUI.Vermilion);
             PrototypeUI.Label("Scout Front", overlay.transform, "前排", new Vector2(-375, -94), new Vector2(62, 26), 14, PrototypeUI.Vermilion);
             float[] columns = { -252, 0, 252 };
@@ -309,7 +312,7 @@ namespace ElementalTactics.Editor
         {
             Transform parent = battle.combatRoot.transform;
             PrototypeUI.Panel("Combat Wash", parent, Vector2.zero, new Vector2(900, 1600), new Color(PrototypeUI.Paper.r, PrototypeUI.Paper.g, PrototypeUI.Paper.b, 0.89f));
-            PrototypeUI.Label("Combat Chapter", parent, "猫咪小队　·　战况解析", new Vector2(-130, 756), new Vector2(500, 40), 21, PrototypeUI.Vermilion, TextAnchor.MiddleLeft);
+            PrototypeUI.Label("Combat Chapter", parent, "符文远征　·　战况解析", new Vector2(-130, 756), new Vector2(500, 40), 21, PrototypeUI.Vermilion, TextAnchor.MiddleLeft);
             battle.phaseLabel = PrototypeUI.Label("Combat Phase", parent, "自动战斗", new Vector2(-140, 711), new Vector2(480, 49), 34, PrototypeUI.Indigo, TextAnchor.MiddleLeft);
             battle.roundLabel = PrototypeUI.Label("Combat Round", parent, "回合　01", new Vector2(272, 710), new Vector2(210, 41), 19, PrototypeUI.Vermilion, TextAnchor.MiddleRight);
             battle.speedButton = PrototypeUI.Button("Combat Speed", parent, "1×", new Vector2(366, 758), new Vector2(85, 42), false);

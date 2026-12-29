@@ -6,25 +6,8 @@ namespace ElementalTactics
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class StartScreenArt : MaskableGraphic
     {
-        public enum Layer { Landscape, Mascot, Motes, Button }
+        public enum Layer { Landscape, Spatula, Motes, Button }
         public Layer layer;
-        private Texture2D artwork;
-        public void SetMascot(string path)
-        {
-            artwork = Resources.Load<Texture2D>(path);
-            SetMaterialDirty();
-        }
-        public override Texture mainTexture
-        {
-            get
-            {
-                if (layer != Layer.Landscape && layer != Layer.Mascot) return base.mainTexture;
-                if (!artwork) artwork = Resources.Load<Texture2D>(layer == Layer.Landscape
-                    ? "PetShop" : "Characters/HERO_010");
-                return artwork ? artwork : base.mainTexture;
-            }
-        }
-
         private VertexHelper mesh;
         private Vector2 home;
         private float phase;
@@ -41,7 +24,7 @@ namespace ElementalTactics
         {
             if (!Application.isPlaying) return;
             phase = Time.unscaledTime;
-            if (layer == Layer.Mascot) rectTransform.anchoredPosition = home + new Vector2(0, Mathf.Sin(phase * 1.25f) * 9);
+            if (layer == Layer.Spatula) rectTransform.anchoredPosition = home + new Vector2(0, Mathf.Sin(phase * 1.25f) * 9);
             if (layer == Layer.Motes) SetVerticesDirty();
         }
 
@@ -49,12 +32,12 @@ namespace ElementalTactics
         {
             mesh = helper;
             mesh.Clear();
-            designWidth = layer == Layer.Mascot ? 560 : layer == Layer.Button ? 620 : 900;
-            designHeight = layer == Layer.Mascot ? 440 : layer == Layer.Button ? 108 : 1600;
+            designWidth = layer == Layer.Spatula ? 560 : layer == Layer.Button ? 620 : 900;
+            designHeight = layer == Layer.Spatula ? 440 : layer == Layer.Button ? 108 : 1600;
             switch (layer)
             {
-                case Layer.Landscape: DrawArtwork(false); break;
-                case Layer.Mascot: DrawArtwork(true); break;
+                case Layer.Landscape: DrawLandscape(); break;
+                case Layer.Spatula: DrawSpatula(); break;
                 case Layer.Motes: DrawMotes(); break;
                 case Layer.Button: DrawButton(); break;
             }
@@ -67,18 +50,46 @@ namespace ElementalTactics
             return value;
         }
 
-        private void DrawArtwork(bool square)
+        private void DrawLandscape()
         {
-            var rect = rectTransform.rect;
-            float halfWidth = (square ? Mathf.Min(rect.width, rect.height) : rect.width) / 2;
-            Vector2 center = rect.center;
-            float height = rect.height / 2;
-            mesh.AddVert(center + new Vector2(-halfWidth, -height), color, Vector2.zero);
-            mesh.AddVert(center + new Vector2(-halfWidth, height), color, Vector2.up);
-            mesh.AddVert(center + new Vector2(halfWidth, height), color, Vector2.one);
-            mesh.AddVert(center + new Vector2(halfWidth, -height), color, Vector2.right);
-            mesh.AddTriangle(0, 1, 2);
-            mesh.AddTriangle(0, 2, 3);
+            Gradient(0, 0, 900, 1600, Tint("172D4D"), Tint("080F21"));
+            Glow(new Vector2(450, 790), new Vector2(590, 650), Tint("236DB4", .34f));
+            Glow(new Vector2(450, 790), new Vector2(300, 360), Tint("42B5D3", .18f));
+            for (int i=0;i<9;i++) {
+                float x=70+i*96, y=550+Mathf.Sin(i*1.8f)*100;
+                Quad(x,y,x+46,1090,Tint("183A5D"));
+                Diamond(new Vector2(x+23,y),new Vector2(30,58),Tint("30618A"));
+                Stroke(new Vector2(x+23,y-45),new Vector2(x+23,y+25),2,Tint("D6B777",.65f));
+            }
+            for (int row=0;row<7;row++) for(int col=0;col<7;col++) {
+                float x=80+col*120+(row%2)*60, y=800+row*75;
+                var pts=new Vector2[7];
+                for(int j=0;j<=6;j++) {float a=j*Mathf.PI/3;pts[j]=new Vector2(x+Mathf.Cos(a)*59,y+Mathf.Sin(a)*38);}
+                for(int j=0;j<6;j++) Stroke(pts[j],pts[j+1],1.3f,Tint("78BFD8",.18f));
+            }
+            Ring(new Vector2(450,840),new Vector2(315,315),2,Tint("C9A860",.35f));
+            Ring(new Vector2(450,840),new Vector2(330,330),1,Tint("79CBE0",.22f));
+            Gradient(0,1150,900,1600,Tint("0C1529",0),Tint("0C1529"));
+            for(int i=0;i<48;i++) Diamond(new Vector2(60+Mathf.Repeat(i*137.3f,780),130+Mathf.Repeat(i*81.7f,1180)),new Vector2(1.3f,2.5f),Tint("F6DB99",.55f));
+            Stroke(new Vector2(44,80),new Vector2(44,1510),1,Tint("D6B777",.35f));
+            Stroke(new Vector2(856,80),new Vector2(856,1510),1,Tint("D6B777",.35f));
+        }
+
+        private void DrawSpatula()
+        {
+            Glow(new Vector2(280,220),new Vector2(260,210),Tint("57C8F2",.26f));
+            Ring(new Vector2(280,220),new Vector2(190,190),2,Tint("D5B165",.8f));
+            Ring(new Vector2(280,220),new Vector2(205,205),1,Tint("75D5F0",.5f));
+            // Golden spatula emblem, drawn in the existing hero rectangle.
+            Polygon(Tint("715024"),new Vector2(180,373),new Vector2(211,395),new Vector2(340,204),new Vector2(309,183));
+            Polygon(Tint("EDC466"),new Vector2(173,363),new Vector2(201,383),new Vector2(333,192),new Vector2(305,173));
+            Polygon(Tint("FFF0B0"),new Vector2(173,363),new Vector2(181,369),new Vector2(313,178),new Vector2(305,173));
+            Polygon(Tint("9C7437"),new Vector2(259,178),new Vector2(290,102),new Vector2(337,65),new Vector2(422,125),new Vector2(403,182),new Vector2(343,229));
+            Polygon(Tint("EEC775"),new Vector2(254,169),new Vector2(284,94),new Vector2(332,57),new Vector2(417,117),new Vector2(397,174),new Vector2(337,221));
+            for(int i=0;i<3;i++) Stroke(new Vector2(300+i*28,107+i*19),new Vector2(278+i*28,155+i*19),7,Tint("8B692F"));
+            Diamond(new Vector2(280,220),new Vector2(22,33),Tint("61D8F0"));
+            Diamond(new Vector2(280,220),new Vector2(12,22),Tint("D6FFFF"));
+            for(int i=0;i<8;i++){float a=i*Mathf.PI/4;Diamond(new Vector2(280+Mathf.Cos(a)*198,220+Mathf.Sin(a)*198),new Vector2(4,7),Tint("EBCB80"));}
         }
 
         private void DrawMotes()
@@ -98,8 +109,8 @@ namespace ElementalTactics
             Bevel(0,6,620,108,22,Tint("050B17",.8f));
             Bevel(0,0,620,100,22,Tint("E8C575"));
             Bevel(3,3,617,97,20,Tint("765526"));
-            Bevel(7,7,613,93,18,Tint("16564F"));
-            Gradient(28,11,592,89,Tint("227769"),Tint("0B3937"));
+            Bevel(7,7,613,93,18,Tint("213F61"));
+            Gradient(28,11,592,89,Tint("375D80"),Tint("142B46"));
             Stroke(new Vector2(63,3),new Vector2(557,3),1,Tint("FFF0BC"));
             Diamond(new Vector2(42,50),new Vector2(4,7),Tint("E8C575"));
             Diamond(new Vector2(578,50),new Vector2(4,7),Tint("E8C575"));

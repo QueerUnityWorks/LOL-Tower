@@ -247,7 +247,7 @@ namespace ElementalTactics.Editor
             Check(string.IsNullOrEmpty(endings[0].requiredItemId) && string.IsNullOrEmpty(endings[0].fragmentItemId)
                 && endings[0].requiredWins == 0 && endings[0].extraFloor == 0, "默认结局不能有解锁条件");
             Check(endings[1].requiredWins == 0 && endings[1].extraFloor == 0 && string.IsNullOrEmpty(endings[1].fragmentItemId), "二结局仅要求持有道具");
-            Check(endings[2].requiredWins == 3 && endings[2].extraFloor == 4, "三结局需持邀请函胜利3场收集3枚碎片解锁第四层");
+            Check(endings[2].requiredWins == 3 && endings[2].extraFloor == 4, "三结局需持契约胜利3场收集3枚碎片解锁第四层");
             foreach (var ending in endings)
             {
                 Ref(nodes, ending.bossNodeId);
@@ -275,7 +275,7 @@ namespace ElementalTactics.Editor
                 }
                 if (ending.requiredWins > 0)
                 {
-                    Check(ending.requiredItemId != ending.fragmentItemId, "邀请函与战斗碎片必须为不同道具");
+                    Check(ending.requiredItemId != ending.fragmentItemId, "契约与战斗碎片必须为不同道具");
                     Ref(items, ending.fragmentItemId);
                     Check(string.IsNullOrEmpty(items.First(item => item.id == ending.fragmentItemId).effectId), "碎片不应附加战斗属性");
                     Check(!effects.Any(effect => effect.type == EffectKind.GiveItem && effect.targetId == ending.fragmentItemId), "碎片只能由符合条件的战斗胜利掉落");

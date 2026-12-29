@@ -86,9 +86,9 @@ namespace ElementalTactics
             var adapter = canvasObj.AddComponent<MobileResolutionController>(); adapter.safeArea = safe; adapter.content = root; adapter.referenceResolution = new Vector2(1080, 1920); adapter.Refresh();
             Panel("Background", root, 0, 0, 1080, 1920, PrototypeUI.Hex("0C1D2B"));
             Panel("Accent", root, 42, 42, 4, 94, Gold);
-            Label("Brand", root, "基米尖塔 / 数值调试", 66, 35, 700, 35, 23, Gold);
+            Label("Brand", root, "金铲铲之战 / 数值调试", 66, 35, 700, 35, 23, Gold);
             Label("Heading", root, "技能机制强度实验室", 64, 76, 900, 62, 43, Ivory, true);
-            subtitle = Label("Subtitle", root, "对象＋5老吴 vs 无技能镜像＋5老吴 · 6对6测算", 66, 142, 950, 38, 25, Muted);
+            subtitle = Label("Subtitle", root, "对象＋5亚索 vs 无技能镜像＋5亚索 · 6对6测算", 66, 142, 950, 38, 25, Muted);
             Panel("Rule", root, 42, 187, 996, 2, Gold);
             Panel("Subject Panel", root, 42, 211, 996, 372, PanelColor);
             Label("Subject", root, "测试对象", 66, 229, 250, 35, 25, Gold, true);
@@ -101,8 +101,8 @@ namespace ElementalTactics
             previousInterval = Button("Previous Interval", root, "上一段", 284, 384, 126, 32, () => ShowInterval(intervalIndex - 1));
             nextInterval = Button("Next Interval", root, "下一段", 426, 384, 126, 32, () => ShowInterval(intervalIndex + 1));
             Button("Clear", root, "清空", 864, 337, 142, 52, ClearSelection);
-            originalDefinition = Label("Original Definition", root, "原版队：对象（保留机制）＋5个老吴", 284, 420, 710, 36, 24, Ivory);
-            mirrorDefinition = Label("Mirror Definition", root, "镜像队：无技能对象×系数＋5个原始老吴", 284, 460, 720, 42, 23, Muted);
+            originalDefinition = Label("Original Definition", root, "原版队：对象（保留机制）＋5个亚索", 284, 420, 710, 36, 24, Ivory);
+            mirrorDefinition = Label("Mirror Definition", root, "镜像队：无技能对象×系数＋5个原始亚索", 284, 460, 720, 42, 23, Muted);
             status = Label("Status", root, "拖入角色、敌人或增益道具后开始模拟", 282, 510, 724, 60, 21, Cyan);
             Panel("Controls", root, 42, 605, 996, 107, PanelColor);
             Label("Range Label", root, "搜索范围", 65, 613, 290, 28, 20, Muted);
@@ -115,11 +115,11 @@ namespace ElementalTactics
             Label("Duel Title", root, "对战过程", 65, 747, 230, 42, 26, Gold, true);
             Label("Trial Label", root, "试算系数", 615, 751, 150, 34, 20, Muted); trialCoefficient = Input("Trial Coefficient", root, "1.000", 770, 749, 155, 40);
             trialCoefficient.onEndEdit.AddListener(_ => Replay = null);
-            originalName = Label("Original Name", root, "原版 A ＋ 5 老吴", 66, 795, 420, 35, 24, Ivory, true); mirrorName = Label("Mirror Name", root, "无技能镜像 A ＋ 5 老吴", 561, 795, 440, 35, 24, Ivory, true);
+            originalName = Label("Original Name", root, "原版 A ＋ 5 亚索", 66, 795, 420, 35, 24, Ivory, true); mirrorName = Label("Mirror Name", root, "无技能镜像 A ＋ 5 亚索", 561, 795, 440, 35, 24, Ivory, true);
             Panel("Original Track", root, 66, 839, 421, 12, PrototypeUI.Hex("233B48")); Panel("Mirror Track", root, 561, 839, 421, 12, PrototypeUI.Hex("233B48"));
             originalBar = Panel("Original Health", root, 66, 839, 421, 12, PrototypeUI.Hex("65CBA8")); mirrorBar = Panel("Mirror Health", root, 561, 839, 421, 12, PrototypeUI.Hex("CB6A69"));
             originalLabel = Label("Original Stats", root, "队伍生命 — / —", 66, 852, 480, 60, 18, Muted); mirrorLabel = Label("Mirror Stats", root, "队伍生命 — / —", 561, 852, 450, 60, 18, Muted);
-            logLabel = Label("Duel Log", root, "一方全队阵亡才判负；只缩放无技能镜像对象，老吴正常施法。\n取原版队获胜端点；多段取最小值，50轮超时不算胜负。", 66, 915, 940, 81, 21, Muted);
+            logLabel = Label("Duel Log", root, "一方全队阵亡才判负；只缩放无技能镜像对象，亚索正常施法。\n取原版队获胜端点；多段取最小值，50轮超时不算胜负。", 66, 915, 940, 81, 21, Muted);
             Label("Library Title", root, "角色与道具库", 43, 1032, 380, 48, 31, Ivory, true); countLabel = Label("Count", root, "", 650, 1038, 380, 40, 22, Muted);
             Panel("Library", root, 42, 1092, 996, 740, PanelColor);
             Button("All Filter", root, "全部", 64, 1108, 116, 46, () => SetFilter("")); Button("Heroes Filter", root, "角色", 192, 1108, 116, 46, () => SetFilter("角色")); Button("Enemies Filter", root, "敌人", 320, 1108, 116, 46, () => SetFilter("敌人"));
@@ -220,13 +220,13 @@ namespace ElementalTactics
         void UpdateModeLabels()
         {
             bool item = SelectedItem != null;
-            coefficientTitle.text = item ? "道具增益系数 · 老吴基础强度比值" : "技能机制强度系数 · 原版胜端点";
-            subtitle.text = item ? "6老吴持有道具 vs 6老吴基础数值×系数" : "对象＋5老吴 vs 无技能镜像＋5老吴 · 6对6测算";
-            originalDefinition.text = item ? "原版队：6个老吴，持有1件道具全队生效" : "原版队：对象（保留机制）＋5个老吴";
-            mirrorDefinition.text = item ? "对照队：6个老吴无道具，四项基础数值×系数" : "镜像队：无技能对象×系数＋5个原始老吴";
-            originalName.text = item ? "持有方 · 6 老吴" : "原版 A ＋ 5 老吴";
-            mirrorName.text = item ? "未持有方 · 6 老吴×系数" : "无技能镜像 A ＋ 5 老吴";
-            logLabel.text = item ? "双方老吴均保留技能；只持有待测道具1件。\n取持有方获胜端点；多段取最小值，50轮超时不算胜负。" : "一方全队阵亡才判负；只缩放无技能镜像对象，老吴正常施法。\n取原版队获胜端点；多段取最小值，50轮超时不算胜负。";
+            coefficientTitle.text = item ? "道具增益系数 · 亚索基础强度比值" : "技能机制强度系数 · 原版胜端点";
+            subtitle.text = item ? "6亚索持有道具 vs 6亚索基础数值×系数" : "对象＋5亚索 vs 无技能镜像＋5亚索 · 6对6测算";
+            originalDefinition.text = item ? "原版队：6个亚索，持有1件道具全队生效" : "原版队：对象（保留机制）＋5个亚索";
+            mirrorDefinition.text = item ? "对照队：6个亚索无道具，四项基础数值×系数" : "镜像队：无技能对象×系数＋5个原始亚索";
+            originalName.text = item ? "持有方 · 6 亚索" : "原版 A ＋ 5 亚索";
+            mirrorName.text = item ? "未持有方 · 6 亚索×系数" : "无技能镜像 A ＋ 5 亚索";
+            logLabel.text = item ? "双方亚索均保留技能；只持有待测道具1件。\n取持有方获胜端点；多段取最小值，50轮超时不算胜负。" : "一方全队阵亡才判负；只缩放无技能镜像对象，亚索正常施法。\n取原版队获胜端点；多段取最小值，50轮超时不算胜负。";
             scope.text = item ? "仅增益道具；同速按槽位，同槽持有方先手；配置变化需重测。" : "对象固定前排左侧；同速按槽位，同槽原队先手；仅本阵容有效。";
         }
         public void ClearSelection()

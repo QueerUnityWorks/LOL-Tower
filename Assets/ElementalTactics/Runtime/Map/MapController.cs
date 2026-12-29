@@ -74,7 +74,7 @@ namespace ElementalTactics
         private void BuildMap(RectTransform root)
         {
             bool daily = DailyChallengeState.IsDailyRun;
-            var panel = PrototypeUI.Panel("Map Viewport", root, MapPresentation.Point(540, daily ? 884 : 826), MapPresentation.Size(986, daily ? 968 : 1084), new Color(.02f, .12f, .13f, .48f));
+            var panel = PrototypeUI.Panel("Map Viewport", root, MapPresentation.Point(540, daily ? 884 : 826), MapPresentation.Size(986, daily ? 968 : 1084), new Color(.035f, .09f, .14f, .76f));
             panel.raycastTarget = true;
             panel.gameObject.AddComponent<RectMask2D>();
             var world = PrototypeUI.Rect("Map World", panel.transform, Vector2.zero, new Vector2(1060, 1060));
@@ -166,9 +166,9 @@ namespace ElementalTactics
         private string RouteHint()
         {
             if (TutorialRun.Active) return "新手练习进度会自动保存 · 可随时返回主城继续";
-            if (MapRun.Finished) return "冒险已完成 · 返回主城开启新的冒险";
-            if (viewFloor == MapRun.FloorCount) return "击败圆头耄耋，赢得露台对决";
-            if (viewFloor == MapRun.BaseFloorCount) return "击败守关敌人迎来结局 · 集齐爪印并持有邀请函可前往第四层";
+            if (MapRun.Finished) return "远征已完成 · 返回主城开启新的冒险";
+            if (viewFloor == MapRun.FloorCount) return "击败失控奥瑞利安·索尔，完成铸星龙王的约定";
+            if (viewFloor == MapRun.BaseFloorCount) return "击败守关敌人迎来结局 · 满足契约条件可前往第四层";
             return "沿箭头探索中心首领 · 单指拖动 / 双指缩放";
         }
         private static Vector2 Position(MapNode node)
@@ -221,10 +221,10 @@ namespace ElementalTactics
         private void BuildDetails(RectTransform root)
         {
             MapPresentation.Panel("Map Hint Paper", root, 540, 1594, 986, 307, PrototypeUI.Hex("0F2535"), PrototypeUI.Hex("65756F"));
-            MapPresentation.Label("Map Prompt", root, TutorialRun.Finished ? "新手试炼完成\n返回主城，开启正式冒险" : MapRun.Finished ? EndingRun.Completed.name + "\n" + EndingRun.Completed.epilogue : TutorialRun.Active ? "点击亮起的节点，查看关卡详情\n战斗 → 事件 → 商店 → Boss" : "点击亮起的节点，查看关卡详情\n沿箭头方向探索中心首领", 540, 1575, 870, 180, 28, MapPresentation.Ivory, TextAnchor.MiddleCenter);
+            MapPresentation.Label("Map Prompt", root, TutorialRun.Finished ? "新手试炼完成\n返回主城，开启正式远征" : MapRun.Finished ? EndingRun.Completed.name + "\n" + EndingRun.Completed.epilogue : TutorialRun.Active ? "点击亮起的节点，查看关卡详情\n战斗 → 事件 → 商店 → Boss" : "点击亮起的节点，查看关卡详情\n沿箭头方向探索中心首领", 540, 1575, 870, 180, 28, MapPresentation.Ivory, TextAnchor.MiddleCenter);
             if (MapRun.Finished)
             {
-                var restart = PrototypeUI.Button("New Journey", root, "返回主城 · 新的冒险", MapPresentation.Point(540, 1696), MapPresentation.Size(600, 62));
+                var restart = PrototypeUI.Button("New Journey", root, "返回主城 · 新的远征", MapPresentation.Point(540, 1696), MapPresentation.Size(600, 62));
                 restart.onClick.AddListener(ReturnHome);
             }
             details = PrototypeUI.Rect("Map Details", root, Vector2.zero, new Vector2(900, 1600)).gameObject;

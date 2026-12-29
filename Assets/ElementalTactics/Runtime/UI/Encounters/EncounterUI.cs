@@ -10,7 +10,7 @@ namespace ElementalTactics
     {
         private static RectTransform Shell(Transform parent, string name, string title, string subtitle)
         {
-            var root = JourneyPresentation.Shell(parent, name, title, subtitle, "猫咪小队 · 每一步选择都影响战局");
+            var root = JourneyPresentation.Shell(parent, name, title, subtitle, "符文远征 · 每一次选择，都将改变旅程");
             var layout = Object.FindObjectOfType<PortraitLayout>();
             var inventory = layout == null ? null : layout.content.Find("Inventory Interface");
             if (inventory != null) inventory.SetAsLastSibling();

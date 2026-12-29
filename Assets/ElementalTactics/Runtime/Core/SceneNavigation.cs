@@ -9,11 +9,6 @@ namespace ElementalTactics
 
         private void Start()
         {
-            if (gameObject.scene.name == "StartScene")
-            {
-                ParkLayout.Title(FindObjectOfType<PortraitLayout>().content);
-                return;
-            }
             if (SceneManager.GetActiveScene().name != "MapScene") return;
             var layout = FindObjectOfType<PortraitLayout>();
             if (layout == null) return;

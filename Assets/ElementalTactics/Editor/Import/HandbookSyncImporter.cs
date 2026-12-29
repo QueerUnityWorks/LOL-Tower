@@ -100,11 +100,8 @@ namespace ElementalTactics.Editor
                 Require(actual.weight == entry.weight && actual.minQuantity == entry.minQuantity && actual.maxQuantity == entry.maxQuantity
                     && actual.type.ToString() == entry.type, entry.id + "：奖池权重/数量不一致。");
             }
-            // 教学会向运行时副本追加 TUTORIAL_CAMP，手册只对应工作簿导入的正式事件。
-            var importedEvents = Resources.Load<EventDatabaseSO>("Data/Events");
-            Require(importedEvents != null, "缺少正式事件库 Data/Events。");
-            Require(s.events.Length == importedEvents.rows.Length, "事件数量不一致。");
-            foreach (var entry in s.events) Require(importedEvents.Get(entry.id).name == entry.name, "事件名称不一致。");
+            Require(s.events.Length == GameContent.Events.rows.Length, "事件数量不一致。");
+            foreach (var entry in s.events) Require(GameContent.Events.Get(entry.id).name == entry.name, "事件名称不一致。");
             Require(s.nodeExpectations.Length > 0 && s.nodeExpectations.Select(n => n.x).SequenceEqual(Enumerable.Range(1, s.nodeExpectations.Length)), "分析节点不连续。");
             foreach (var n in s.nodeExpectations) Require(n.instantPowerExpectation > 0 && n.levelExpectation >= 1 && n.levelExpectation <= GameContent.Levels.rows.Length, "节点期望无效。");
         }

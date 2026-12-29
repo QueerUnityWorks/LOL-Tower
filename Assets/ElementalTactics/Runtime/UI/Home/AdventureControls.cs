@@ -18,24 +18,19 @@ namespace ElementalTactics
             root = parent;
             caption = root.Find("Start Adventure/Adventure Caption").GetComponent<Text>();
             note = root.Find("Start Adventure/Adventure Note").GetComponent<Text>();
-            var entry = MainHubController.GoldButton("Difficulty Entry", root, "", new Vector2(-205,-651), new Vector2(410,132));
-            ParkLayout.Style(entry, PrototypeUI.Hex("16494D"));
+            var entry = MainHubController.GoldButton("Difficulty Entry", root, "", new Vector2(-165,-700), new Vector2(516,110));
             entry.GetComponentInChildren<Text>().text="";
-            entryNumber=Label(entry.transform,"Selected Level","",-140,0,106,94,54,MainHubController.Gold,TextAnchor.MiddleCenter);
-            entryText=Label(entry.transform,"Selected Description","",44,0,234,108,23,MainHubController.Cream);
-            entryText.resizeTextForBestFit=true;
-            entryText.resizeTextMinSize=18;
-            entryText.resizeTextMaxSize=23;
-            Label(entry.transform,"Expand Arrow","▴",174,0,45,70,24,MainHubController.Gold,TextAnchor.MiddleCenter);
+            entryNumber=Label(entry.transform,"Selected Level","",-185,0,110,94,56,MainHubController.Gold,TextAnchor.MiddleCenter);
+            entryText=Label(entry.transform,"Selected Description","",27,0,290,90,23,MainHubController.Cream);
+            Label(entry.transform,"Expand Arrow","▴",217,0,45,70,24,MainHubController.Gold,TextAnchor.MiddleCenter);
             entry.onClick.AddListener(OpenDifficulty);
             entry.interactable = !TutorialRun.Active;
-            abandon = MainHubController.GoldButton("Abandon Adventure", root, "放弃本局", new Vector2(-205,-758), new Vector2(180,54));
-            ParkLayout.Style(abandon,PrototypeUI.Hex("9B4540"));
-            abandon.GetComponentInChildren<Text>().fontSize = 21;
+            abandon = MainHubController.GoldButton("Abandon Adventure", root, "放弃", new Vector2(314,-758), new Vector2(166,42));
+            abandon.targetGraphic.color = PrototypeUI.Hex("9B4540"); abandon.GetComponentInChildren<Text>().fontSize = 21;
             abandon.onClick.AddListener(OpenAbandon);
             Refresh();
             if (!string.IsNullOrEmpty(AdventurePersistence.LastError))
-                PrototypeUI.Label("Save Notice", root, AdventurePersistence.LastError, new Vector2(0,-125), new Vector2(830,40),20,MainHubController.Cream);
+                PrototypeUI.Label("Save Notice", root, AdventurePersistence.LastError, new Vector2(0,-580), new Vector2(830,40),20,MainHubController.Navy);
         }
         public void Refresh()
         {
@@ -43,10 +38,10 @@ namespace ElementalTactics
             int d = AdventureRun.Active ? AdventureRun.Difficulty : AdventureRun.SelectedDifficulty;
             if (TutorialRun.Active) d = 1;
             entryNumber.text=d.ToString("00");
-            entryText.text = "对战难度" + (AdventureRun.Active ? "\n本局已锁定" : "");
+            entryText.text = "远征难度" + (AdventureRun.Active ? "\n本局已锁定" : "");
             if (TutorialRun.Active) entryText.text = "新手试炼\n练习难度";
             if (AdventureRun.Active || TutorialRun.Active) entryText.text += " · 生命 " + RunState.Lives + "/" + RunState.InitialLives;
-            caption.text = AdventureRun.Active ? "继续对战" : "开始对战";
+            caption.text = AdventureRun.Active ? "继续冒险" : "开始冒险";
             if (DailyChallengeState.IsDailyRun && AdventureRun.Active) caption.text = "继续每日挑战";
             if (TutorialRun.Active) caption.text = "继续教程";
             note.gameObject.SetActive(!AdventureRun.Active && !TutorialRun.Active);
@@ -122,7 +117,7 @@ namespace ElementalTactics
             panel.GetComponent<Image>().raycastTarget=true; panel.gameObject.AddComponent<Button>();
             PrototypeUI.Border(panel,panel.sizeDelta,MainHubController.Gold);
             Label(panel,"Title",DailyChallengeState.IsDailyRun ? "放弃本次每日挑战？" : "放弃本次冒险？",0,112,660,58,34,MainHubController.Cream,TextAnchor.MiddleCenter);
-            Label(panel,"Description",DailyChallengeState.IsDailyRun ? "本次挑战记为未完成，保留本日最好成绩。\n结束后恢复原有的普通冒险。" : "本局队伍、道具与路线将清空。\n本次冒险会保留在成就的冒险记录中。",0,14,660,100,23,MainHubController.Cream,TextAnchor.MiddleCenter);
+            Label(panel,"Description",DailyChallengeState.IsDailyRun ? "本次挑战记为未完成，保留本日最好成绩。\n结束后恢复原有的普通远征。" : "本局队伍、道具与路线将清空。\n本次远征会保留在成就的冒险记录中。",0,14,660,100,23,MainHubController.Cream,TextAnchor.MiddleCenter);
             MainHubController.GoldButton("Keep Adventure",panel,"保留冒险",new Vector2(-170,-115),new Vector2(290,64)).onClick.AddListener(Close);
             var yes=MainHubController.GoldButton("Confirm Abandon",panel,"确认放弃",new Vector2(170,-115),new Vector2(290,64));
             yes.targetGraphic.color=PrototypeUI.Hex("9B4540");

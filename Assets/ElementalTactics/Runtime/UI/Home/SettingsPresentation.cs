@@ -38,7 +38,7 @@ namespace ElementalTactics
             shade.raycastTarget = true;
             paper = Panel("Panel", shade.transform, Vector2.zero, new Vector2(852, 1460), MapPresentation.Navy, MapPresentation.Gold).rectTransform;
             PrototypeUI.Panel("Header Accent", paper, new Vector2(-390, 657), new Vector2(3, 90), MapPresentation.Gold);
-            Label("Eyebrow", paper, "基米尖塔 / 战前准备室", new Vector2(-76, 696), new Vector2(576, 28), 17, MapPresentation.Gold);
+            Label("Eyebrow", paper, "金铲铲之战 / 远征作战室", new Vector2(-76, 696), new Vector2(576, 28), 17, MapPresentation.Gold);
             Label("Title", paper, title, new Vector2(-76, 645), new Vector2(576, 64), 38, MapPresentation.Ivory, true);
             Label("Subtitle", paper, subtitle, new Vector2(0, 582), new Vector2(780, 38), 20, MapPresentation.Muted);
             Button("Close Panel", paper, "返回", new Vector2(326, 653), new Vector2(128, 58), close);
@@ -117,13 +117,13 @@ namespace ElementalTactics
             Label("Help Arrow", help.transform, "›", new Vector2(336, 0), new Vector2(48, 64), 40, MapPresentation.Gold, false, TextAnchor.MiddleCenter);
             Label("Settings Availability", paper, "音量自动保存，拖到 0% 可静音\n画质与特效开关暂未开放", new Vector2(0, -480), new Vector2(780, 60), 18, MapPresentation.Muted, false, TextAnchor.MiddleCenter);
             Button("Done", paper, "完成", new Vector2(0, -568), new Vector2(780, 78), close, true);
-            Label("Footer", paper, "基米尖塔 / 猫咪小队", new Vector2(0, -665), new Vector2(780, 32), 17, MapPresentation.Dim, false, TextAnchor.MiddleCenter);
+            Label("Footer", paper, "金铲铲之战 / 符文远征", new Vector2(0, -665), new Vector2(780, 32), 17, MapPresentation.Dim, false, TextAnchor.MiddleCenter);
             return overlay;
         }
 
         public static RectTransform BuildInstructions(RectTransform root, Action back)
         {
-            var overlay = Shell(root, "Instructions Overlay", "玩法说明", "从启程到结局，了解冒险的基本规则", back, out var paper);
+            var overlay = Shell(root, "Instructions Overlay", "玩法说明", "从启程到结局，了解远征的基本规则", back, out var paper);
             var scroll = InventoryPresentation.Scroll("Instructions", paper, new Vector2(0, -5), new Vector2(780, 1050), 736);
             string[] titles = { "启程与难度", "布阵与战斗", "普通攻击如何索敌", "职业默认技能目标", "特殊技能目标", "路线与探索", "伙伴与道具", "保存与继续" };
             string[] bodies =
@@ -133,9 +133,9 @@ namespace ElementalTactics
                 "敌我双方遵循相同规则，只选择存活目标。\n优先顺序：前排优先 → 同列优先 → 左、中、右。敌方前排全部阵亡后，才会攻击后排。\n例如：我方中列行动时，敌方前排中间已阵亡、左右仍存活，会先攻击前排左侧，而非后排中间。\n每一击都会重新索敌。二连击首击击杀目标后，第二击会重新选择目标。\n索敌不考虑画面距离、属性克制或仇恨值。",
                 "战士：按普通攻击规则选择一个敌人。\n法师：攻击普通索敌目标所在的一整排存活敌人。\n射手：攻击普通索敌目标所在的一整列存活敌人，可同时命中前后排；该列取决于选中的目标。\n守护：治疗并为生命百分比最低的存活友军添加护盾，同时为自己添加护盾。若目标就是自己，护盾只添加一次。",
                 "角色配置了特殊技能时，优先使用特殊技能的目标规则。\n最弱敌人：攻击生命百分比最低的存活敌人，可越过前排；比较的是剩余生命比例，而非生命数值。\n全体攻击／治疗：作用于所有存活敌人／友军。\n穿甲：按普通攻击规则选择单体，伤害忽略防御。\n最低生命比例相同时，按前排左、中、右，再后排左、中、右的顺序选择。守护技能选择友军时也遵循此规则。",
-                "沿地图连线前进，进入战斗、事件或商店。获胜后选择奖励，再前往下一站。\n击败第三层首领可达成结局，持露台邀请函集齐三枚爪印可解锁第四层。",
-                "通过奖励、事件和商店收集伙伴与道具。\n特殊事件的选择可能改变最终首领，每局仅可进入一次。持邀请函在三个不同战斗节点获胜，集齐三枚爪印可去露台对战。",
-                "冒险进度自动保存在本机，地图可返回主城。\n继续对战会恢复本局进度；战斗中退出则回到布阵。\n放弃会清空本局进度，并在成就中留下冒险记录。"
+                "沿地图连线前进，进入战斗、事件或商店。获胜后选择奖励，再前往下一站。\n击败第三层首领可达成结局，特殊契约可解锁第四层。",
+                "通过奖励、事件和商店收集伙伴与道具。\n特殊事件的选择可能改变最终首领，每局仅可进入一次。持有契约后继续战斗，收集碎片可推进隐藏结局。",
+                "冒险进度自动保存在本机，地图可返回主城。\n继续冒险会恢复本局进度；战斗中退出则回到布阵。\n放弃会清空本局进度，并在成就中留下冒险记录。"
             };
             float top = 16;
             for (int i = 0; i < titles.Length; i++)

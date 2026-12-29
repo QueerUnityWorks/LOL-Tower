@@ -9,10 +9,10 @@ namespace ElementalTactics
         public static readonly Color Background = Hex("D7DDE6");
         public static readonly Color Card = Hex("FFF8E9");
         public static readonly Color Paper = Hex("F3E9D2");
-        public static readonly Color Ink = Hex("163638");
-        public static readonly Color Indigo = Hex("103E41");
-        public static readonly Color Vermilion = Hex("A34427");
-        public static readonly Color Muted = Hex("496567");
+        public static readonly Color Ink = Hex("182943");
+        public static readonly Color Indigo = Hex("13253E");
+        public static readonly Color Vermilion = Hex("80632B");
+        public static readonly Color Muted = Hex("64748B");
         public static readonly Color Gold = Hex("B68C42");
         public static readonly Color HealthBarRed = Hex("C54F4F");
         public static readonly Color SkillBarBlue = Hex("4288C7");
@@ -75,8 +75,7 @@ namespace ElementalTactics
             colors.pressedColor = new Color(0.78f, 0.78f, 0.78f);
             colors.disabledColor = new Color(0.48f, 0.48f, 0.48f, 0.7f);
             button.colors = colors;
-            var text = Label("Label", button.transform, caption, Vector2.zero, size - new Vector2(20, 8), 27, Card);
-            text.fontStyle = FontStyle.Bold;
+            Label("Label", button.transform, caption, Vector2.zero, size - new Vector2(20, 8), 27, Paper);
             return button;
         }
 
@@ -136,7 +135,7 @@ namespace ElementalTactics
             Label("Title", root, title, new Vector2(15, 704), new Vector2(738, 56), 38, Ink, TextAnchor.MiddleLeft);
             Label("Subtitle", root, subtitle, new Vector2(0, 652), new Vector2(760, 36), 20, Muted, TextAnchor.MiddleLeft);
             Panel("Header Rule", root, new Vector2(0, 620), new Vector2(760, 2), Gold);
-            Label("Footer", root, "基米尖塔　／　猫咪小队", new Vector2(0, -758), new Vector2(760, 30), 17, Muted);
+            Label("Footer", root, "金铲铲之战　／　符文远征录", new Vector2(0, -758), new Vector2(760, 30), 17, Muted);
         }
 
         public static CardView CreateCard(Transform root, string name, Vector2 position, CharacterDefinition definition)
